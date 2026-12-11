@@ -16,7 +16,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/app-dark.png">
-    <img src="img/app-light.png" alt="띵컷 화면 — 1분 12초 샘플이 46초로 줄었어요. 타임라인에 잘린 곳이 색으로 보여요." width="860">
+    <img src="img/app-light.png" alt="띵컷 화면 — 1분 15초 샘플이 26초로 줄었어요. 잘린 말은 자막 줄 안에 취소선으로, 타임라인에는 색으로 보여요." width="860">
   </picture>
 </p>
 
