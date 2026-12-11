@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>띵컷 — 무음 · 어음 · 반복 자동 컷편집, 프리미어로 바로</title>
-<meta name="description" content="찍는 건 10분, 자르는 건 한나절. 띵컷이 먼저 들어 보고 말이 멈춘 곳, ‘어’·‘음’, 같은 말 반복을 잘라 프리미어 시퀀스로 넘겨요. 무료, 가입 없이, 내 컴퓨터 안에서.">
+<meta name="description" content="말 없는 구간, 다시 한 말, ‘어’·‘음’을 잘라 두는 컷편집 프로그램. 컷과 자막을 프리미어 시퀀스로 가져가요. 무료, 가입 없이, 내 컴퓨터 안에서.">
 <link rel="canonical" href="https://myoungji-kim.github.io/ddingcut/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://myoungji-kim.github.io/ddingcut/">
-<meta property="og:title" content="띵컷 — 찍는 건 10분, 자르는 건 한나절">
-<meta property="og:description" content="띵컷이 먼저 들어 보고 무음 · 어음 · 반복을 잘라 프리미어로 넘겨요. 무료.">
+<meta property="og:title" content="띵컷 — 알아서 잘라 두는 컷편집 프로그램">
+<meta property="og:description" content="무음 · 어음 · 반복을 잘라 두고 프리미어로 가져가요. 무료.">
 <meta property="og:image" content="https://myoungji-kim.github.io/ddingcut/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -368,6 +368,140 @@ footer p + p { margin-top: 6px; }
   .final { padding-top: 112px; }
   footer { margin-top: 96px; }
 }
+
+/* 첫 화면 두 칸 · 그림 카드 · 휴대폰 받기 */
+section { padding-top: 128px; }
+.hero { padding: 96px 0 112px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 56px; align-items: center; }
+.hero h1 { margin-top: 0; font-size: 44px; line-height: 1.3; word-break: keep-all; }
+.hero .sub { font-size: 19px; }
+.hero .get { align-items: flex-start; margin-top: 36px; }
+.hero .meta { margin-top: 12px; font-size: 14px; color: var(--fg-3); }
+.proof { display: flex; align-items: baseline; gap: 10px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.proof .from { font-size: 20px; color: var(--fg-3); }
+.proof .to { font-size: 34px; font-weight: 600; letter-spacing: -.02em; }
+.proof .what { margin-left: 6px; font-size: 14px; color: var(--fg-3); }
+.proof { flex-wrap: wrap; } .proof .to, .proof .from { white-space: nowrap; } .proof .what { flex-basis: 100%; margin-left: 0; }
+.is-phone .top .pill { display: none; }
+.hero .more { margin-top: 28px; font-size: 15px; }
+.shot-app { position: relative; border-radius: 14px; overflow: hidden; border: 1px solid var(--line-2); box-shadow: var(--shadow); }
+.shot-app img { display: block; width: 100%; height: auto; }
+
+/* 데모: 멈춰 있으면 영상 위에 큰 ▶ — 흰 그림이 빈 상자로 보이지 않게 */
+.stage-play { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  border: 0; background: rgba(15, 15, 17, .55); color: #fff; font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; z-index: 2; }
+.stage-play[hidden] { display: none; }
+.stage-play i { width: 72px; height: 72px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 6px 24px rgba(0,0,0,.35); }
+.stage-play i svg { width: 24px; height: 24px; fill: #111; margin-left: 4px; }
+.only-wide { display: inline; } .only-narrow { display: none; }
+
+/* 3단계 */
+.start { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.start > div { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 20px; background: var(--bg-1); border: 1px solid var(--line); }
+.start .n { margin-top: 6px; font-size: 13px; font-weight: 600; color: var(--fg-4); }
+.start h3 { font-size: 19px; }
+.start p { font-size: 15px; color: var(--fg-2); }
+.pic { position: relative; height: 128px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); overflow: hidden; display: grid; place-items: center; }
+.pic-drop { width: 72%; height: 64%; border: 1.5px dashed var(--line-strong); border-radius: 12px; display: grid; place-items: center; text-align: center; font-size: 13px; color: var(--fg-3); }
+.pic-drop b { display: block; color: var(--fg-1); font-size: 14px; }
+.pic-wave { position: absolute; inset: 26px 16px 34px; display: flex; align-items: center; gap: 2px; }
+.pic-wave i { flex: 1; background: var(--wave); border-radius: 1px; }
+.pic-wave .cut { background: var(--silence-soft); box-shadow: inset 0 0 0 1px var(--silence); }
+.pic-play { position: absolute; left: 16px; bottom: 10px; display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--fg-3); }
+.pic-play::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--fg-1); }
+.pic-files { display: flex; gap: 10px; }
+.pic-file { width: 70px; padding: 12px 0 10px; border-radius: 8px; background: var(--bg-3); text-align: center; font-family: var(--mono); font-size: 13px; color: var(--fg-1); }
+.pic-file small { display: block; margin-top: 4px; font-family: 'Pretendard', sans-serif; color: var(--fg-3); font-size: 11px; }
+
+/* 할 수 있는 것 — 카드마다 작은 화면 + 한 줄 */
+.can { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.can > div { display: flex; flex-direction: column; padding: 20px; border-radius: 20px; background: var(--bg-1); border: 1px solid var(--line); }
+.can h3 { margin-top: 18px; font-size: 18px; }
+.can p { margin-top: 6px; font-size: 15px; color: var(--fg-2); flex: 1; }
+.can .go { align-self: flex-start; margin-top: 14px; padding: 0; border: 0; background: none; font: inherit; font-size: 14px; font-weight: 600; color: var(--fg-1); cursor: pointer; border-bottom: 1px solid currentColor; }
+.ui { padding: 14px; border-radius: 12px; background: var(--bg-2); border: 1px solid var(--line); font-size: 13px; line-height: 1.6; min-height: 128px; }
+.ui-line { display: flex; align-items: baseline; gap: 10px; padding: 7px 10px; border-radius: 8px; background: var(--bg-1); color: var(--fg-1); }
+.ui-line + .ui-line { margin-top: 6px; }
+.ui-line.on { box-shadow: inset 0 0 0 1.5px var(--fg-4); }
+.ui-line .tc { font-family: var(--mono); font-size: 11px; color: var(--fg-4); }
+.ui-line .g { flex: 1; }
+.ui-line .chip { padding: 0 8px; border: 1px dashed var(--line-strong); border-radius: 999px; font-size: 11px; color: var(--fg-3); white-space: nowrap; }
+.ui-line .chip.got { border-style: solid; color: var(--fg-1); background: var(--bg-3); }
+.ui .x { padding: 0; }
+.ui-tl { position: relative; height: 22px; margin-top: 10px; border-radius: 5px; background: var(--bg-1); overflow: hidden; }
+.ui-tl i { position: absolute; top: 0; bottom: 0; background: var(--c); opacity: .5; }
+.ui-tl .spd { opacity: 1; background: var(--bg-3); box-shadow: inset 0 0 0 1.5px var(--fg-3); display: grid; place-items: center; font-size: 10px; font-weight: 600; color: var(--fg-1); font-style: normal; }
+.ui-frame { position: relative; height: 98px; border-radius: 8px; background: linear-gradient(160deg, #3a3f4a, #1d2027); overflow: hidden; }
+.ui-frame .cp { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; color: #fff; font-size: 17px; -webkit-text-stroke: 3px #000; paint-order: stroke fill; }
+.ui-frame .cp.box { -webkit-text-stroke: 0; }
+.ui-frame .cp.box span { padding: 2px 10px; border-radius: 4px; background: rgba(12,12,12,.62); }
+.ui-seg { display: flex; gap: 4px; margin-top: 10px; }
+.ui-seg span { flex: 1; padding: 3px 0; border-radius: 6px; background: var(--bg-1); text-align: center; font-size: 11px; font-weight: 600; color: var(--fg-3); }
+.ui-seg span.on { background: var(--bg-3); color: var(--fg-1); }
+.ui-clip { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 8px; background: var(--bg-1); }
+.ui-clip + .ui-clip { margin-top: 6px; }
+.ui-clip .num { font-family: var(--mono); font-size: 11px; color: var(--fg-3); }
+
+/* 프리미어로 — 한 줄 */
+.handoff { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-top: 40px; padding: 22px 26px; border-radius: 16px; background: var(--bg-1); border: 1px solid var(--line); font-size: 15px; color: var(--fg-2); }
+.handoff b { color: var(--fg-1); }
+.handoff .arr { color: var(--fg-4); }
+
+/* 휴대폰: 받기 대신 PC 로 보내기 */
+.phone { display: none; flex-direction: column; gap: 10px; }
+.phone p { font-size: 14px; color: var(--fg-3); }
+.is-phone .pick, .is-phone [data-chip] { display: none !important; }
+.is-phone .phone { display: flex; }
+
+@media (max-width: 1000px) {
+  .hero { grid-template-columns: 1fr; gap: 40px; }
+}
+@media (max-width: 860px) {
+  .start, .can { grid-template-columns: 1fr; }
+  .only-wide { display: none; } .only-narrow { display: inline; }
+}
+@media (max-width: 600px) {
+  .hero { padding: 56px 0 72px; }
+  .hero h1 { font-size: 28px; }
+  section { padding-top: 88px; }
+  .proof .to { font-size: 28px; }
+  .hero .get { align-items: stretch; }
+}
+
+/* 체험판 — 앱의 자막 판(5.9 · 5.19)과 자막 모양 탭을 그대로 */
+.x, .x.f, .x.r { background: none; padding: 0; border-radius: 2px; color: var(--fg-3); text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--repeat); }
+.x.f { text-decoration-color: var(--filler); }
+.x.off { color: var(--fg-1); text-decoration: underline dotted 1.5px; text-decoration-color: var(--fg-3); text-underline-offset: 4px; }
+button.x:hover { box-shadow: none; color: var(--fg-1); }
+[data-cues] .sl-row { grid-template-columns: 104px 1fr auto; }
+[data-cues] .sl-row .tm { border: 0; background: none; padding: 0; font-family: var(--mono); font-size: 13px; color: var(--fg-3); text-align: left; cursor: pointer; }
+[data-cues] .sl-row .tm:hover { color: var(--fg-1); }
+.sl-row .said { display: block; padding: 7px 10px; margin-left: -11px; border: 1px solid transparent; border-radius: 8px; line-height: 1.6; cursor: text; }
+.sl-row .said:hover { border-color: var(--line-2); }
+.sl-row.cut .said { color: var(--fg-4); cursor: default; }
+.sl-row.cut .said:hover { border-color: transparent; }
+.sl-row.cut .x { color: var(--fg-4); }
+.cutsum { display: flex; align-items: center; gap: 8px; padding: 0 22px 6px; font-size: 13px; color: var(--fg-3); }
+.cutsum .ln { width: 14px; height: 2px; border-radius: 1px; background: var(--repeat); }
+.cutsum b { font-weight: 600; color: var(--fg-2); }
+.cutsum .grow { flex: 1; }
+[data-cap-main]:empty { display: none; }
+.st-form { display: grid; gap: 14px; padding: 8px 22px 6px; }
+.st-row { display: grid; grid-template-columns: 104px 1fr auto; align-items: center; gap: 12px; font-size: 14px; color: var(--fg-2); }
+.st-row input[type=range] { width: 100%; accent-color: var(--fg-1); }
+.st-v { min-width: 44px; text-align: right; font-size: 13px; color: var(--fg-3); }
+.swatch { display: flex; gap: 8px; }
+.swatch button { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line-2); background: var(--c); cursor: pointer; }
+.swatch button[aria-pressed="true"] { border-color: var(--fg-1); box-shadow: inset 0 0 0 2px var(--bg-1); }
+.ui-clip { justify-content: flex-start; align-items: center; gap: 10px; }
+.ui-clip .no { flex: none; width: 18px; height: 18px; border-radius: 5px; background: var(--fg-1); color: var(--bg-1); display: grid; place-items: center; font-size: 11px; font-weight: 600; }
+.ui-clip small { display: block; font-family: var(--mono); font-size: 11px; color: var(--fg-3); }
+@media (max-width: 600px) {
+  [data-cues] .sl-row { grid-template-columns: 1fr auto; }
+  [data-cues] .sl-row .tm { grid-column: 1 / -1; grid-row: auto; }
+  .st-row { grid-template-columns: 1fr auto; }
+  .st-row .st-l { grid-column: 1 / -1; }
+}
+
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 </style>
 </head>
@@ -379,16 +513,36 @@ footer p + p { margin-top: 6px; }
   </nav>
 
   <header class="hero">
-    <p class="eyebrow">컷편집에 지친 유튜브 편집자에게</p>
-    <h1>찍는 건 10분,<br>자르는 건 한나절</h1>
-    <p class="sub">숨 고른 2초, 말이 꼬인 한마디, 했던 말 또 하기.<br>이제 그건 띵컷이 듣고, 당신은 고르기만 하면 돼요.</p>
-    <a class="more" href="#listen">어떻게 달라지는지 볼까요 ↓</a>
+    <div>
+      <h1>말 없는 구간과 다시 한 말,<br>알아서 잘라 두는 <span style="white-space:nowrap">컷편집 프로그램</span></h1>
+      <p class="sub">촬영 원본을 넣으면 컷과 자막이 먼저 만들어져 있어요.<br>확인하고 프리미어로 가져가면 돼요.</p>
+      <div class="get">
+        <div class="pick">
+          <div class="os-wrap" data-pick>
+            <button type="button" class="os" aria-haspopup="listbox" aria-expanded="false" aria-label="내 컴퓨터 고르기"><span data-label>Windows 10 · 11</span></button>
+            <ul class="os-list" role="listbox" aria-label="내 컴퓨터" tabindex="-1" hidden>
+              <li role="option" data-file="DDingCut-Setup.exe" aria-selected="true">Windows <span>10 · 11</span></li>
+              <li role="option" data-file="DDingCut-mac-arm64.dmg" aria-selected="false">Mac <span>M칩 (M1 이후)</span></li>
+              <li role="option" data-file="DDingCut-mac-x64.dmg" aria-selected="false">Mac <span>Intel</span></li>
+            </ul>
+          </div>
+          <a class="btn" data-dl href="https://github.com/myoungji-kim/ddingcut/releases/latest">무료로 받기</a>
+        </div>
+        <a class="other" data-chip href="#mac-chip" hidden>내 Mac 이 M칩인지 확인하기</a>
+        <div class="phone"><p>띵컷은 PC 프로그램이에요. 이 주소를 PC 로 보내 거기서 받으세요.</p><button type="button" class="btn" data-send>PC 로 주소 보내기</button></div>
+      </div>
+      <p class="meta">무료 · 가입 없음 · Windows · Mac<span data-ver></span></p>
+      <div class="proof"><span class="from">23분</span><span class="arr" aria-hidden="true">→</span><span class="to num">8분 39초</span><span class="what">개발기 촬영 원본 그대로 넣었을 때</span></div>
+      <a class="more" href="#listen">직접 들어 보기 ↓</a>
+    </div>
+    <div class="shot-app">
+      <picture><source srcset="img/app-light.png" media="(prefers-color-scheme: light)"><img src="img/app-dark.png" alt="띵컷 편집 화면 — 가운데 자막 줄, 아래 타임라인에 잘릴 구간이 색으로 표시돼 있다" width="1440" height="900"></picture>
+    </div>
   </header>
 
   <section id="listen" aria-labelledby="h-listen" style="padding-top:0">
-    <h2 id="h-listen">띵컷이 먼저 끝까지 들어 봤어요</h2>
-    <p class="lead">1분 15초짜리 촬영 원본이에요. 말이 멈춘 곳, 처음부터 다시 한 말을 찾아 잘라 두었어요. 오른쪽에서 무엇을 바꾸든 왼쪽 영상에 바로 나와요.</p>
-    <p class="hint">▶ 로 틀고 [원본 · 띵컷 후]를 바꿔 들어 보세요</p>
+    <h2 id="h-listen">1분 15초 원본을 넣어 본 결과</h2>
+    <p class="lead">말이 멈춘 곳과 다시 한 말이 잘려 있어요. [편집 후 · 원본]을 바꿔 들어 보세요. <span class="only-wide">오른쪽에서 고친 것은 왼쪽 영상에</span><span class="only-narrow">아래에서 고친 것은 위 영상에</span> 바로 나와요.</p>
 
     <div class="demo body" id="demo">
       <div class="demo-left">
@@ -396,21 +550,22 @@ footer p + p { margin-top: 6px; }
           <div class="vbox">
             <video data-media playsinline preload="auto" data-src="media/sample.mp4" aria-label="샘플 영상 — 띵컷 개발기 촬영 원본 1분 15초"></video>
             <div class="cap-box" data-capbox-main><span class="cap" data-cap-main></span></div>
+            <button type="button" class="stage-play" data-stage-play><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg></i>눌러서 잘린 결과를 들어 보세요</button>
           </div>
         </div>
         <div class="player">
           <button type="button" class="play" data-play aria-label="재생"><svg viewBox="0 0 16 16" aria-hidden="true"><path data-icon d="M5 3.2v9.6L12.6 8z"/></svg></button>
-          <div class="sg" role="group" aria-label="무엇을 들을까요" data-mode><button type="button" aria-pressed="true" data-m="raw">원본</button><button type="button" aria-pressed="false" data-m="edit">띵컷 후</button></div>
+          <div class="sg" role="group" aria-label="무엇을 들을까요" data-mode><button type="button" aria-pressed="true" data-m="edit">편집 후</button><button type="button" aria-pressed="false" data-m="raw">원본</button></div>
           <span class="mono num ptime" data-time>0:00 / 1:15</span>
         </div>
         <div class="lanes2">
-          <div class="lrow"><span>찍은 그대로</span><b class="num">1:15</b></div>
+          <div class="lrow"><span>원본</span><b class="num">1:15</b></div>
           <div class="lane" data-lane="before"></div>
-          <div class="lrow"><span>띵컷이 다듬은 뒤</span><b class="num" data-len>0:26</b></div>
+          <div class="lrow"><span>편집 후</span><b class="num" data-len>0:26</b></div>
           <div class="lane" data-lane="after"></div>
           <div class="cmp-sum">
-            <span><span class="dot" style="background:var(--silence)"></span>말이 멈춘 곳</span>
-            <span><span class="dot" style="background:var(--repeat)"></span>같은 말 반복</span>
+            <span><span class="dot" style="background:var(--silence)"></span>무음</span>
+            <span><span class="dot" style="background:var(--repeat)"></span>반복</span>
             <span data-saved>7곳에서 49초를 덜어 냈어요</span>
           </div>
         </div>
@@ -418,47 +573,27 @@ footer p + p { margin-top: 6px; }
       <div class="demo-right">
         <div class="rcol">
           <div class="tabs" role="tablist" aria-label="체험판">
-            <button type="button" role="tab" aria-selected="true" data-tab="cuts">잘린 곳</button>
-            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="list">컷 목록</button>
-            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="sub">자막 고치기</button>
-            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="sfx">효과음</button>
+            <button type="button" role="tab" aria-selected="true" data-tab="sub">자막 고치기</button>
             <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="style">자막 모양</button>
           </div>
-          <div class="panel" role="tabpanel" aria-label="잘린 곳" data-panel="cuts">
-            <p class="ptip">잘린 말을 누르면 되살아나고, 줄을 누르면 거기서부터 들려요.</p>
-            <div class="ann" data-ann></div>
-          </div>
-          <div class="panel" role="tabpanel" aria-label="컷 목록" data-panel="list" hidden>
-            <div class="m-tools">
-              <div class="sg" role="group" aria-label="사유로 거르기" data-filter><button type="button" aria-pressed="true" data-f="">전체 7</button><button type="button" aria-pressed="false" data-f="s">무음 6</button><button type="button" aria-pressed="false" data-f="r">반복 1</button></div>
-              <button type="button" class="tg" aria-pressed="false" data-amb><i></i>애매한 것만 2</button>
-              <span class="muted num small" data-applied>11 / 11 적용</span>
-            </div>
-            <table class="ct">
-              <thead><tr><th><span class="sr">적용</span></th><th><span class="sr">들어 보기</span></th><th>시작</th><th>길이</th><th>사유</th><th class="why">근거</th></tr></thead>
-              <tbody data-rows></tbody>
-            </table>
-            <div class="m-foot num" data-sum></div>
-          </div>
-          <div class="panel" role="tabpanel" aria-label="자막 고치기" data-panel="sub" hidden>
-            <p class="ptip">‘이거의’를 ‘이거에’로 고쳐 보세요. 고친 글이 영상 자막에 바로 나와요. <span class="num" data-edits></span></p>
-            <div class="sl-rows" data-cues></div>
-          </div>
-          <div class="panel" role="tabpanel" aria-label="효과음" data-panel="sfx" hidden>
+          <div class="panel" role="tabpanel" aria-label="자막 고치기" data-panel="sub">
             <div class="m-tools">
               <button type="button" class="tg" aria-pressed="true" data-sfx-on><i></i>효과음</button>
               <button type="button" class="sb" data-sfx-all>제안 5개 받기</button>
             </div>
-            <p class="ptip" style="padding-top:0">점선은 제안이에요. 누르면 들어 보고 받아요. 받은 효과음은 재생하다 그 줄에서 울려요.</p>
-            <div class="sl-rows" data-sfx-rows></div>
+            <p class="cutsum" data-cutsum></p>
+            <div class="sl-rows" data-cues></div>
           </div>
           <div class="panel" role="tabpanel" aria-label="자막 모양" data-panel="style" hidden>
-            <p class="ptip">템플릿을 누르면 왼쪽 영상의 자막이 바뀌어요.</p>
-            <div class="m-tools">
-              <div class="sg" role="group" aria-label="자막 템플릿" data-tpl><button type="button" aria-pressed="true" data-t="outline">기본</button><button type="button" aria-pressed="false" data-t="yellow">노랑</button><button type="button" aria-pressed="false" data-t="effect">효과</button><button type="button" aria-pressed="false" data-t="box">박스</button><button type="button" aria-pressed="false" data-t="minimal">미니멀</button><button type="button" aria-pressed="false" data-t="top">위</button></div>
+            <p class="ptip">고르면 왼쪽 영상의 자막이 바로 바뀌어요.</p>
+            <div class="st-form">
+              <div class="st-row"><span class="st-l">템플릿</span><div class="sg" role="group" aria-label="자막 템플릿" data-tpl><button type="button" aria-pressed="true" data-t="outline">기본</button><button type="button" aria-pressed="false" data-t="box">띠</button></div><span></span></div>
+              <label class="st-row"><span class="st-l">글자 크기</span><input type="range" min="36" max="90" step="2" value="50" data-size><span class="num st-v" data-size-v>50px</span></label>
+              <div class="st-row"><span class="st-l">글자색</span><div class="swatch" role="group" aria-label="글자색" data-color><button type="button" aria-pressed="true" aria-label="흰색" data-c="#ffffff" style="--c:#ffffff"></button><button type="button" aria-pressed="false" aria-label="노랑" data-c="#ffd84d" style="--c:#ffd84d"></button></div><span></span></div>
+              <label class="st-row"><span class="st-l">위치 · 아래에서</span><input type="range" min="0" max="85" value="14" data-pos><span class="num st-v" data-pos-v>14%</span></label>
             </div>
-            <p class="ptip" style="padding-top:0" data-tpl-note></p>
-            <p class="ptip" style="padding-top:0">말 · 강조 · 효과, 트랙마다 모양을 정해 섞어 쓰고, 내 프리미어 자막 템플릿(.mogrt)도 불러와요.</p>
+            <p class="ptip" data-tpl-note></p>
+            <p class="ptip" style="padding-top:0">글꼴도 고를 수 있고, 줄마다 트랙(1 · 2 · 3)을 나눠 모양을 섞어요. 내 프리미어 자막 템플릿(.mogrt)도 불러와요.</p>
           </div>
         </div>
       </div>
@@ -467,8 +602,8 @@ footer p + p { margin-top: 6px; }
 
     <div class="cta" id="get">
       <div>
-        <h3>다음 촬영본은 띵컷에 먼저 넣어 보세요</h3>
-        <p>무료 · 가입 없음 · 영상은 내 컴퓨터 밖으로 나가지 않아요<span data-ver></span></p>
+        <h3>내 영상으로 해 보기</h3>
+        <p>무료 · 가입 없음 · Windows · Mac</p>
       </div>
       <div class="get">
         <div class="pick">
@@ -483,71 +618,34 @@ footer p + p { margin-top: 6px; }
           <a class="btn" data-dl href="https://github.com/myoungji-kim/ddingcut/releases/latest">무료로 받기</a>
         </div>
         <a class="other" data-chip href="#mac-chip" hidden>내 Mac 이 M칩인지 확인하기</a>
+        <div class="phone"><p>띵컷은 PC 프로그램이에요. 이 주소를 PC 로 보내 거기서 받으세요.</p><button type="button" class="btn" data-send>PC 로 주소 보내기</button></div>
       </div>
       <p class="after" data-after hidden>받는 중이에요. 처음 켤 때 경고 창이 한 번 떠요 — <a href="#install">넘기는 법 보기</a></p>
     </div>
   </section>
 
-  <section aria-labelledby="h-edit">
-    <h2 id="h-edit">고르는 건 여전히 편집자 몫이에요</h2>
-    <p class="lead">띵컷은 잘릴 곳을 표시해 둘 뿐이에요. 남길지 자를지는 들어 보고 정하면 돼요.</p>
-    <div class="feats feats2 body">
-      <div><h3>살릴 건 살려요</h3><p>컷마다 들어 보고 <kbd>Enter</kbd> 로 켜고 꺼요. 일부러 둔 정적이면 그 컷만 끄면 돼요.</p></div>
-      <div><h3>잘릴 곳만 이어 듣기</h3><p>[이어 듣기]를 켜면 컷만 차례로 들려줘요. 애매한 것만 골라 먼저 볼 수도 있어요.</p></div>
-      <div><h3>놓친 곳은 직접</h3><p><kbd>I</kbd> · <kbd>O</kbd> 로 잡고 <kbd>Delete</kbd>. 컷 경계는 프레임 단위로 끌어 맞춰요.</p></div>
-      <div><h3>얼마나 자를지 한 번에</h3><p>[덜 자르기 · 보통 · 더 자르기] 중에 골라요. 숨 쉬는 틈까지 잘리면 덜, 말이 늘어지면 더.</p></div>
+  <section aria-labelledby="h-start">
+    <h2 id="h-start">쓰는 순서</h2>
+    <p class="lead">설정은 건드리지 않아도 돼요. 처음엔 1~2분짜리 영상으로 해 보세요.</p>
+    <div class="start body">
+      <div><div class="pic" aria-hidden="true"><div class="pic-drop"><div><b>영상을 끌어다 놓기</b>여러 개면 이어붙여요</div></div></div><span class="n">1</span><h3>영상 넣기</h3><p>자막과 컷이 저절로 만들어져요.</p></div>
+      <div><div class="pic" aria-hidden="true"><div class="pic-wave"><i style="height:30%"></i><i style="height:70%"></i><i style="height:55%"></i><i class="cut" style="height:100%"></i><i class="cut" style="height:100%"></i><i style="height:80%"></i><i style="height:40%"></i><i style="height:65%"></i><i class="cut" style="height:100%"></i><i style="height:50%"></i><i style="height:75%"></i><i style="height:35%"></i><i style="height:60%"></i></div><span class="pic-play">컷을 건너뛰며 재생</span></div><span class="n">2</span><h3>들어 보기</h3><p><kbd>Space</kbd> 로 재생하면 잘린 대로 들려요.</p></div>
+      <div><div class="pic" aria-hidden="true"><div class="pic-files"><div class="pic-file">XML<small>컷</small></div><div class="pic-file">SRT<small>자막</small></div><div class="pic-file">MP4<small>바로 올릴 때</small></div></div></div><span class="n">3</span><h3>내보내기</h3><p><b>프리미어로 내보내기</b> 한 번이면 XML · 자막이 함께 저장돼요.</p></div>
     </div>
-    <button type="button" class="try" data-try="list">컷 목록 해 보기 ↑</button>
+    <div class="handoff">프리미어에서 <b>파일 → 가져오기</b><span class="arr">→</span>컷이 적용된 시퀀스, 자막은 캡션 트랙으로<span class="arr">·</span>프리미어가 없으면 <b>영상으로 내보내기</b>로 MP4 한 편</div>
   </section>
 
-  <section aria-labelledby="h-sub">
-    <h2 id="h-sub">틀린 자막은 글처럼 고쳐요</h2>
-    <p class="lead">자막은 내 컴퓨터에서 받아 적어요. 잘린 결과를 들으면서 틀린 곳은 그 자리에서 고치면 돼요.</p>
-    <ul class="ticks">
-      <li>듣는 줄을 따라 커서가 내려가요</li>
-      <li>한꺼번에 찾아 바꾸기, 끝 마침표 빼기</li>
-      <li>줄 합치기 · 나누기, 줄을 지우면 그 구간도 잘려요</li>
-      <li>잘못 눌러도 <kbd>Ctrl</kbd>+<kbd>Z</kbd></li>
-    </ul>
-    <button type="button" class="try" data-try="sub">자막 고치기 해 보기 ↑</button>
-  </section>
-
-  <section aria-labelledby="h-more">
-    <h2 id="h-more">자르고 나면, 꾸미는 것까지</h2>
-    <p class="lead">자막이 생기면 영상을 꾸밀 재료도 생겨요. 프리미어로 넘어가기 전에 한 화면에서 끝내요.</p>
-    <div class="cards body">
-      <div class="card">
-        <div class="card-text">
-          <h3>효과음</h3>
-          <p>자막 줄마다 어울리는 효과음을 골라 줘요. 제안을 받으면 프리미어 시퀀스의 소리 트랙에 함께 들어가고, 내 효과음 폴더로 바꿀 수도 있어요.</p>
-          <button type="button" class="try" data-try="sfx">효과음 해 보기 ↑</button>
-        </div>
-      </div>
-      <div class="card">
-        <div class="card-text">
-          <h3>자막 모양</h3>
-          <p>말 · 강조 · 효과, 트랙마다 모양을 정해 섞어 쓰고, 내 프리미어 자막 템플릿(.mogrt)도 불러와 미리보기에서 바로 봐요.</p>
-          <button type="button" class="try" data-try="style">자막 모양 해 보기 ↑</button>
-        </div>
-      </div>
+  <section aria-labelledby="h-can">
+    <h2 id="h-can">자른 다음에 할 수 있는 것</h2>
+    <p class="lead">잘린 곳은 들어 보고 되살릴 수 있어요. 자막 · 효과음 · 자막 모양도 같은 화면에서 정해요.</p>
+    <div class="can body">
+      <div><div class="ui"><div class="ui-line"><span class="tc">00;00;12;04</span><span><button class="x f" type="button">어</button> 그러니까 <button class="x r" type="button">제가 제가</button> 제가 말씀드리면</span></div><div class="ui-line"><span class="tc">00;00;15;20</span><span>오늘은 <span class="x off">그</span> 약을 바꿨거든요</span></div><div class="ui-tl"><i style="--c:var(--silence);left:6%;width:12%"></i><i style="--c:var(--filler);left:30%;width:3%"></i><i style="--c:var(--repeat);left:44%;width:8%"></i><i style="--c:var(--silence);left:70%;width:16%"></i></div></div><h3>잘린 말 되살리기</h3><p>취소선 말을 누르면 살아나요. 전체는 [덜 · 보통 · 더 자르기] 한 번으로.</p><button type="button" class="go" data-try="sub">위 체험판에서 해 보기 ↑</button></div>
+      <div><div class="ui"><div class="ui-line"><span class="tc">00;00;31;02</span><span class="g">하루 동안 약을 먹었으니까</span></div><div class="ui-line on"><span class="tc">00;00;33;15</span><span class="g">다음날은 괜찮겠지?<span style="border-left:1.5px solid var(--fg-1);margin-left:1px"></span></span></div><div class="ui-line"><span class="tc">00;00;36;09</span><span class="g">그런데 아니었어요</span></div></div><h3>자막은 글처럼 고치기</h3><p>듣는 줄을 따라 커서가 내려가요. 같은 오타는 찾아 바꾸기로 한 번에.</p><button type="button" class="go" data-try="sub">위 체험판에서 해 보기 ↑</button></div>
+      <div><div class="ui"><div class="ui-line"><span class="tc">00;00;48;11</span><span class="g">이게 진짜 된다고?</span><span class="chip">♪ 뽁</span></div><div class="ui-line"><span class="tc">00;00;51;06</span><span class="g">됩니다!</span><span class="chip got">♪ 띠링</span></div><div class="ui-line"><span class="tc">00;00;54;22</span><span class="g">한번 볼까요</span></div></div><h3>효과음 붙이기</h3><p>자막마다 어울리는 소리를 제안해요. 받으면 프리미어 소리 트랙에 함께 들어가요.</p><button type="button" class="go" data-try="sub">위 체험판에서 해 보기 ↑</button></div>
+      <div><div class="ui"><div class="ui-frame"><div class="cp" style="bottom:14px">오늘은 이걸 만들어 볼게요</div></div><div class="ui-seg"><span class="on">기본</span><span>띠</span><span>글꼴 ▾</span><span>위치</span></div></div><h3>자막 모양</h3><p>글꼴 · 크기 · 위치를 고르면 영상 위에서 바로 보여요. 내 프리미어 템플릿도 불러와요.</p><button type="button" class="go" data-try="style">위 체험판에서 해 보기 ↑</button></div>
+      <div><div class="ui"><div class="ui-clip"><b class="no">1</b><span>인트로.mp4<small>0:20 → 0:11 · 컷 3 · 자막</small></span></div><div class="ui-clip"><b class="no">2</b><span>본편.mp4<small>8:42 → 6:05 · 컷 41 · 자막</small></span></div><div class="ui-clip"><b class="no">3</b><span>마무리.mp4<small>1:10 → 0:52 · 컷 5 · 자막</small></span></div></div><h3>여러 영상 이어붙이기</h3><p>여러 파일을 놓으면 차례로 이어 한 시퀀스로. 클립끼리 소리 크기도 맞춰요.</p></div>
+      <div><div class="ui"><div class="ui-line"><span class="tc">00;02;10;00</span><span class="g">설치는 그냥 다음, 다음, 다음…</span></div><div class="ui-tl" style="height:40px"><i style="--c:var(--silence);left:4%;width:10%"></i><i class="spd" style="left:34%;width:38%;bottom:auto;height:13px;font-size:9px">150%</i><i style="--c:var(--silence);left:80%;width:8%"></i></div></div><h3>늘어지는 구간만 빠르게</h3><p>잡은 구간만 50~200%로 바꿔요. 목소리 높낮이는 그대로예요.</p></div>
     </div>
-    <div class="minis">
-      <div><h3>여러 클립을 한 번에</h3><p>파일 여러 개를 끌어다 놓으면 차례대로 이어 한 시퀀스로 만들어요. 클립끼리 소리 크기도 맞춰요.</p></div>
-      <div><h3>늘어지는 구간만 빠르게</h3><p>잡은 구간만 125 · 150 · 200%로. 목소리 높낮이는 그대로예요.</p></div>
-      <div><h3>작업이 날아가지 않아요</h3><p>창을 닫았다 다시 켜도 고친 그대로 열려요. 지난번 폴더에서 이어서 하면 돼요.</p></div>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-pr">
-    <h2 id="h-pr">그다음은 늘 하던 대로, 프리미어에서</h2>
-    <p class="lead">컷은 시퀀스로, 자막은 캡션 트랙으로 들어와요. 새로 배울 것 없이 이어서 편집하면 돼요.</p>
-    <div class="steps body">
-      <div class="step"><h3>저장</h3><p>[프리미어에서 이어 편집]을 누르면 XML 과 자막 SRT 를 한꺼번에 저장해요. 효과음은 시퀀스 안에 함께 들어가요.</p></div>
-      <div class="step"><h3>가져오기</h3><p>프리미어에서 <b>파일 → 가져오기</b>(<kbd>Ctrl</kbd>+<kbd>I</kbd>)로 .xml 을 열면 시퀀스가 생겨요.</p></div>
-      <div class="step"><h3>열기</h3><p>그 시퀀스를 두 번 눌러 타임라인에 열어요.</p></div>
-      <div class="step"><h3>자막 얹기</h3><p>.srt 도 가져온 뒤 타임라인 위로 끌어다 놓으면 캡션 트랙이 돼요.</p></div>
-    </div>
-    <p class="note" style="margin-top:28px">프리미어 없이 바로 올릴 영상이 필요하면 <b>[영상 파일로 완성]</b>을 눌러요. 컷 · 자막 · 효과음을 입힌 MP4 한 편이 나와요(프로그램에서만).</p>
   </section>
 
   <section aria-labelledby="h-fit">
@@ -577,7 +675,7 @@ footer p + p { margin-top: 6px; }
       <dt>영상은 그대로</dt><dd>영상과 소리는 밖으로 나가지 않아요. 자막도 이 컴퓨터에서 만들어요. 가입도 없어요. 새 버전이 나왔는지만 하루에 한 번 GitHub 에 물어봐요(영상 · 소리 · 자막은 보내지 않아요).</dd>
       <dt>처음 켜면</dt><dd>자막 만드는 도구를 뒤에서 받아요(약 2GB, NVIDIA 그래픽카드가 있으면 1.3GB 더). 그동안 [샘플로 둘러보기]나 컷 편집부터 해 보세요. 한 번 받으면 인터넷 없이 써요(새 버전 확인만 빼고).</dd>
       <dt>필요한 것</dt><dd>Windows 10 · 11(64비트) 또는 macOS 12 이상. 빈 공간 5GB. 프리미어 프로는 있으면 좋고, 없어도 영상 파일(MP4)로 받을 수 있어요.</dd>
-      <dt>자막 정확도</dt><dd>고유명사 · 신조어, 큰 배경음악에서는 틀리거나 빠뜨려요. 그래서 고치는 화면을 공들여 만들었어요.</dd>
+      <dt>자막 정확도</dt><dd>고유명사 · 신조어, 큰 배경음악에서는 틀리거나 빠뜨려요. 틀린 곳은 자막 고치기 화면에서 글처럼 고치면 돼요.</dd>
     </dl>
   </section>
 
@@ -616,17 +714,17 @@ footer p + p { margin-top: 6px; }
       </details>
       <details>
         <summary>컷이 틀리게 잘리면요?</summary>
-        <div><p>컷마다 들어 보고 켜거나 끌 수 있어요. 전체를 [덜 자르기 · 보통 · 더 자르기]로 바꾸고, 경계는 끌어서 옮겨요. 잘못 눌러도 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 로 돌아가요.</p></div>
+        <div><p>잘린 말은 눌러서 되살리고, 무음은 타임라인에서 두 번 눌러 살려요. 전체를 [덜 자르기 · 보통 · 더 자르기]로 바꾸고, 경계는 끌어서 옮겨요. 잘못 눌러도 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 로 돌아가요.</p></div>
       </details>
       <details>
         <summary>프리미어가 없어도 되나요?</summary>
-        <div><p>돼요. [영상 파일로 완성]을 누르면 컷 · 자막 · 효과음을 입힌 MP4 한 편이 나와요(띵컷 프로그램에서만). 자막은 SRT 파일로도 따로 저장할 수 있어서 다른 편집기에서도 쓸 수 있어요.</p></div>
+        <div><p>돼요. [영상으로 내보내기]를 누르면 컷 · 자막 · 효과음을 입힌 MP4 한 편이 나와요(띵컷 프로그램에서만). 자막은 SRT 파일로도 따로 저장할 수 있어서 다른 편집기에서도 쓸 수 있어요.</p></div>
       </details>
     </div>
   </section>
 
   <div class="final">
-    <h2>오늘 찍은 영상, 자르기 전에<br>띵컷에 먼저 넣어 보세요</h2>
+    <h2>Windows · Mac, 무료예요</h2>
     <p>안 되거나 이상하면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSd2314k81K50JMC6Rwv-b1DKJPaS_r3S4v5OIFmmxuEBM4D0g/viewform" target="_blank" rel="noopener">의견 보내기</a>로 알려 주세요(계정 없이 돼요). GitHub 계정이 있다면 <a href="https://github.com/myoungji-kim/ddingcut/issues/new?template=bug.yml">문제 신고</a>도 돼요. 고쳐서 새 판으로 내요.</p>
     <div class="get">
       <div class="pick">
@@ -646,7 +744,7 @@ footer p + p { margin-top: 6px; }
 
   <div class="mini" data-mini hidden>
     <button type="button" class="play" data-play aria-label="재생"><svg viewBox="0 0 16 16" aria-hidden="true"><path data-icon d="M5 3.2v9.6L12.6 8z"/></svg></button>
-    <div class="sg" role="group" aria-label="무엇을 들을까요" data-mode><button type="button" aria-pressed="true" data-m="raw">원본</button><button type="button" aria-pressed="false" data-m="edit">띵컷 후</button></div>
+    <div class="sg" role="group" aria-label="무엇을 들을까요" data-mode><button type="button" aria-pressed="true" data-m="edit">편집 후</button><button type="button" aria-pressed="false" data-m="raw">원본</button></div>
     <span class="mono num ptime" data-time>0:00 / 1:15</span>
     <span class="mini-cap" data-mini-cap></span>
   </div>
@@ -796,7 +894,7 @@ footer p + p { margin-top: 6px; }
   }
 
   var heads = null;
-  // ── 체험판 — 영상 하나, 탭 다섯. 어느 탭에서 바꿔도 왼쪽 영상 · 자막 · 길이에 바로 나온다 ──────────
+  // ── 체험판 — 영상 하나, 탭 둘(자막 고치기 · 자막 모양). 어느 탭에서 바꿔도 왼쪽 영상 · 자막 · 길이에 바로 나온다 ──────────
   // 자막 14줄 — 샘플을 앱에 넣었을 때 자막 목록 그대로(시각은 원본 기준 초). '이거의'는 Whisper 가 실제로 틀린 말이다(말은 '이거에').
   var CUES = [
     [0.52, 5.22, '00;00;00;16', '그래서 제가 영상을 하나 그래서 제가 영상을 하나 올리겠다 하면은'],
@@ -822,10 +920,7 @@ footer p + p { margin-top: 6px; }
   function cueText(c) { return c.edited ? c.text : keptBase(c); }
   // 줄의 몇째 낱말이 어느 컷에 드는지 — 앱 컷 목록의 「근거」 그대로
   var WORDCUT = {0: {0: 0, 1: 0, 2: 0, 3: 0}, 2: {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1}, 6: {0: 4, 1: 4, 2: 4, 3: 4, 4: 4}, 7: {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4, 6: 4}, 8: {0: 4, 1: 4, 2: 4, 3: 4, 4: 4}, 10: {0: 5, 1: 5, 2: 5, 3: 5, 4: 5}};
-  // 줄 사이의 정적 — [컷, 몇째 줄 앞, 이름표]
-  var GAPS = [[0, 0, '0.5초 정적'], [1, 2, '5.4초 정적'], [4, 6, '7.7초 정적'], [4, 8, '1.0초 정적'], [5, 10, '2.5초 정적'], [6, 13, '9.5초 정적']];
   var SFX_CUES = [0, 3, 5, 11, 13];
-  var PLAY = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg>';
   function esc(s) { return s.replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
   // 자막은 말이 끝난 뒤 조금 더 남긴다 — 앱의 SRT 처럼 다음 줄 전까지 깜빡이지 않게
   function cueAt(t) { return CUES.filter(function (c) { return t >= c.a && t < c.b + .4; })[0]; }
@@ -844,179 +939,123 @@ footer p + p { margin-top: 6px; }
       if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; openTab(n.dataset.tab); n.focus(); }
     });
   });
-  // 아래 설명에서 [체험판에서 해 보기] — 그 탭을 열고 체험판으로 올라간다
   document.querySelectorAll('[data-try]').forEach(function (b) {
     b.addEventListener('click', function () { openTab(b.dataset.try); document.getElementById('demo').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   });
 
-  // 잘린 곳 — 자막 글 그대로, 잘린 말과 정적을 그 자리에 표시한다. 자막을 고치면 여기도 다시 그린다
-  var ann = document.querySelector('[data-ann]');
-  function drawAnn() {
-    var html = '';
-    for (var i = 0; i <= CUES.length; i++) {
-      GAPS.forEach(function (g) {
-        if (g[1] === i) html += '<div class="an-row gap" data-at="' + CUTS[g[0]].t + '" data-gap="' + g[0] + '"><button type="button" class="x sil" data-cut="' + g[0] + '">' + g[2] + '</button></div>';
-      });
-      if (i === CUES.length) break;
-      var c = CUES[i], words = c.text.split(' '), map = WORDCUT[i] || {};
-      // 낱말 수가 바뀌게 고쳤으면 어느 말이 잘리는지 맞출 수 없어 표시를 뗀다
-      if (words.length !== c.first.split(' ').length) map = {};
-      var line = words.map(function (w, j) {
-        var k = map[j];
-        return k === undefined ? esc(w) : '<button type="button" class="x ' + (/^[어음]$/.test(w) ? 'f' : 'r') + '" data-cut="' + k + '">' + esc(w) + '</button>';
-      }).join(' ');
-      html += '<div class="an-row" data-at="' + c.a + '" data-ci="' + i + '"><span class="tm mono">' + c.tc + '</span><span class="tx">' + line + '</span></div>';
-    }
-    ann.innerHTML = html;
-    marks();
-  }
-  // 컷이 켜졌는지에 따라 잘린 말의 모양을 바꾼다
-  function marks() {
-    ann.querySelectorAll('[data-cut]').forEach(function (el) {
-      var c = CUTS[+el.dataset.cut];
-      el.classList.toggle('off', !c.on);
-      el.setAttribute('aria-pressed', c.on);
-      el.title = c.on ? '눌러서 되살리기' : '눌러서 다시 자르기';
-    });
-  }
-  ann.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-cut]');
-    if (b) { var c = CUTS[+b.dataset.cut]; c.on = !c.on; render(); return; }
-    var row = e.target.closest('[data-at]');
-    if (row) playFrom(+row.dataset.at);
-  });
-
-  // 컷 목록
-  var ctm = document.querySelector('[data-panel="list"]'), tbody = ctm.querySelector('[data-rows]'), filter = '', ambOnly = false;
-  var CHECK = '<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.2l2.3 2.3 4.7-5"/></svg>';
-  CUTS.forEach(function (c, i) {
-    var tr = document.createElement('tr');
-    tr.dataset.i = i;
-    tr.innerHTML = '<td><button type="button" class="ct-tgl" aria-pressed="true" aria-label="' + c.tc + ' ' + NAME[c.r] + ' 컷 적용">' + CHECK + '</button></td>' +
-      '<td><button type="button" class="lis" aria-label="' + c.tc + ' 컷 들어 보기">' + PLAY + '</button></td>' +
-      '<td class="mono">' + c.tc + '</td><td class="mono">' + c.d.toFixed(2) + '초</td>' +
-      '<td><span class="dot" style="background:' + COLOR[c.r] + '"></span>' + NAME[c.r] + '</td><td class="why">' + c.why + '</td>';
-    tbody.appendChild(tr);
-  });
-  tbody.addEventListener('click', function (e) {
-    var tr = e.target.closest('tr');
-    if (!tr) return;
-    var c = CUTS[+tr.dataset.i];
-    if (e.target.closest('.ct-tgl')) { c.on = !c.on; render(); }
-    // 들어 보기: 컷 1초 앞부터 원본으로 듣고 컷이 끝나면 멈춘다(앱의 들어 보기와 같다)
-    else if (e.target.closest('.lis')) { preview = c.t + c.d + .5; media.currentTime = lastT = Math.max(0, c.t - 1); if (media.paused) media.play(); }
-  });
-  ctm.querySelector('[data-filter]').addEventListener('click', function (e) {
-    var b = e.target.closest('button');
-    if (!b) return;
-    filter = b.dataset.f;
-    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-    render();
-  });
-  ctm.querySelector('[data-amb]').addEventListener('click', function () { ambOnly = !ambOnly; this.setAttribute('aria-pressed', ambOnly); render(); });
-
-  // 자막 고치기 — 줄마다 듣기. 고친 글은 영상 자막 · 잘린 곳 · 효과음 칸에 그대로 나온다
+  // 자막 판 — 앱처럼 잘린 말은 줄 안에 사유 색 취소선, 누르면 살아난다. 말 밖을 누르면 남는 글을 고친다
   var subPanel = document.querySelector('[data-panel="sub"]'), cueBox = subPanel.querySelector('[data-cues]');
-  CUES.forEach(function (c) {
-    var row = document.createElement('label');
-    row.className = 'sl-row';
-    row.innerHTML = '<button type="button" class="lis" aria-label="' + c.tc + ' 줄부터 듣기">' + PLAY + '</button><span class="tm mono">' + c.tc + '</span><input aria-label="' + c.tc + ' 자막"><span class="tags"></span>';
-    var inp = row.querySelector('input'), tags = row.querySelector('.tags');
-    inp.value = cueText(c);
-    // 이 줄에서 잘리는 길이 — 컷이 줄 밖까지 이어져도 줄 안에 든 만큼만 센다
-    var gone = CUTS.reduce(function (n, k) { return n + Math.max(0, Math.min(k.t + k.d, c.b) - Math.max(k.t, c.a)); }, 0);
-    if (gone >= .05) tags.innerHTML = '<span class="tag mono">✂ −' + gone.toFixed(1) + '초</span>';
-    inp.addEventListener('input', function () {
-      c.edited = inp.value !== keptBase(c);
-      c.text = c.edited ? inp.value : c.first;
-      var mark = tags.querySelector('.edit');
-      if (c.edited && !mark) tags.insertAdjacentHTML('afterbegin', '<span class="tag edit">고침</span>');
-      if (!c.edited && mark) mark.remove();
-      var n = cueBox.querySelectorAll('.tag.edit').length;
-      subPanel.querySelector('[data-edits]').textContent = n ? '고침 ' + n : '';
-      c.sfxText.textContent = cueText(c) || c.first;
-      drawAnn(); paint();
-    });
-    row.querySelector('.lis').addEventListener('click', function (e) { e.preventDefault(); playFrom(c.a); });
-    c.row = row; c.inp = inp;
-    cueBox.appendChild(row);
-  });
-
-  // 효과음 — 점선은 제안, 누르면 들어 보고 받는다. 받은 것은 재생하다 그 줄에 닿으면 울린다
-  var sfxPanel = document.querySelector('[data-panel="sfx"]'), sfxRows = sfxPanel.querySelector('[data-sfx-rows]');
-  var pop = new Audio('sfx/pop.mp3'), all = sfxPanel.querySelector('[data-sfx-all]'), sfxOn = true;
+  var cutsumEl = subPanel.querySelector('[data-cutsum]');
+  var pop = new Audio('sfx/pop.mp3'), all = subPanel.querySelector('[data-sfx-all]'), sfxOn = true;
   function ring(el) {
     try { var a = pop.cloneNode(); a.volume = .6; a.play().catch(function () {}); } catch (e) {}
     if (el) { el.classList.remove('ping'); void el.offsetWidth; el.classList.add('ping'); }
   }
   function count() {
-    var n = sfxPanel.querySelectorAll('.tag.sfx.sug').length;
+    var n = CUES.filter(function (c) { return SFX_CUES.indexOf(c.i) >= 0 && !c.sfx; }).length;
     all.textContent = '제안 ' + n + '개 받기'; all.disabled = !n;
   }
-  CUES.forEach(function (c, i) {
+  function gone(c) { return CUTS.reduce(function (n, k) { return n + (k.on ? Math.max(0, Math.min(k.t + k.d, c.b) - Math.max(k.t, c.a)) : 0); }, 0); }
+  function drawRow(c) {
+    var map = WORDCUT[c.i] || {}, said = c.said;
+    if (c.edited) said.textContent = c.text;
+    else said.innerHTML = c.first.split(' ').map(function (w, j) {
+      var k = map[j];
+      if (k === undefined) return esc(w);
+      var on = CUTS[k].on;
+      return '<button type="button" class="x ' + (/^[어음]$/.test(w) ? 'f' : 'r') + (on ? '' : ' off') + '" data-cut="' + k + '" aria-pressed="' + on + '" title="' + (on ? '눌러서 되살리기' : '눌러서 다시 자르기') + '">' + esc(w) + '</button>';
+    }).join(' ');
+    var whole = !c.edited && keptBase(c) === '';
+    c.row.classList.toggle('cut', whole);
+    var g = gone(c), tags = '';
+    if (c.edited) tags += '<span class="tag edit">고침</span>';
+    // 말이 줄 안에 표시되지 않는 컷(무음 · 고친 줄)만 길이 칩으로
+    if (g >= .05 && (c.edited || !Object.keys(map).length)) tags += '<span class="tag mono">✂ −' + g.toFixed(1) + '초</span>';
+    c.tags.innerHTML = tags;
+    if (c.sfxBtn && !whole) c.tags.appendChild(c.sfxBtn);
+  }
+  function take(c) { c.sfx = true; c.sfxBtn.classList.remove('sug'); c.sfxBtn.title = '효과음 뽁'; }
+  CUES.forEach(function (c) {
     var row = document.createElement('div');
     row.className = 'sl-row';
-    row.innerHTML = '<span class="tm mono">' + c.tc + '</span><span class="txt"></span><span class="tags"></span>';
-    c.sfxText = row.querySelector('.txt');
-    c.sfxText.textContent = cueText(c) || c.first;
-    if (SFX_CUES.indexOf(i) >= 0) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.className = 'tag sfx sug'; b.textContent = '♫ 뽁'; b.title = '제안: 팝_뽁 — 눌러서 들어 보고 받기';
-      b.addEventListener('click', function () { take(b, c); ring(b); count(); });
-      c.sfxBtn = b;
-      row.querySelector('.tags').appendChild(b);
+    row.innerHTML = '<button type="button" class="tm" aria-label="' + c.tc + ' 부터 듣기">' + c.tc + '</button><div class="tx"><span class="said"></span><input hidden aria-label="' + c.tc + ' 자막"></div><span class="tags"></span>';
+    c.row = row; c.said = row.querySelector('.said'); c.inp = row.querySelector('input'); c.tags = row.querySelector('.tags');
+    if (SFX_CUES.indexOf(c.i) >= 0) {
+      var b = c.sfxBtn = document.createElement('button');
+      b.type = 'button'; b.className = 'tag sfx sug'; b.textContent = '♪ 뽁'; b.title = '제안 — 눌러서 들어 보고 받기';
+      b.addEventListener('click', function () { take(c); ring(b); count(); });
     }
-    sfxRows.appendChild(row);
+    row.querySelector('.tm').addEventListener('click', function () { playFrom(c.a); });
+    c.said.addEventListener('click', function (e) {
+      var x = e.target.closest('[data-cut]');
+      if (x) { var k = CUTS[+x.dataset.cut]; k.on = !k.on; render(); return; }
+      if (row.classList.contains('cut')) return;
+      // 고치는 동안은 남는 글만 — 앱의 글 칸과 같다
+      c.inp.value = cueText(c); c.said.hidden = true; c.inp.hidden = false; c.inp.focus();
+    });
+    function done() {
+      if (c.inp.hidden) return;
+      c.edited = c.inp.value !== keptBase(c);
+      c.text = c.edited ? c.inp.value : c.first;
+      c.inp.hidden = true; c.said.hidden = false;
+      drawRow(c); paint();
+    }
+    c.inp.addEventListener('blur', done);
+    c.inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); done(); } });
+    c.inp.addEventListener('input', function () { c.text = c.inp.value; c.edited = true; paint(); });
+    cueBox.appendChild(row);
   });
-  function take(b, c) { b.classList.remove('sug'); b.title = '효과음 팝_뽁'; c.sfx = true; }
   all.addEventListener('click', function () {
     var first = null;
-    CUES.forEach(function (c) { if (c.sfxBtn && !c.sfx) { take(c.sfxBtn, c); first = first || c.sfxBtn; } });
+    CUES.forEach(function (c) { if (c.sfxBtn && !c.sfx) { take(c); first = first || c.sfxBtn; } });
     if (first) ring(first);
     count();
   });
-  sfxPanel.querySelector('[data-sfx-on]').addEventListener('click', function () {
+  subPanel.querySelector('[data-sfx-on]').addEventListener('click', function () {
     sfxOn = this.getAttribute('aria-pressed') !== 'true';
-    this.setAttribute('aria-pressed', sfxOn); sfxPanel.classList.toggle('sfx-off', !sfxOn);
+    this.setAttribute('aria-pressed', sfxOn); subPanel.classList.toggle('sfx-off', !sfxOn);
+    all.hidden = !sfxOn;
   });
   count();
 
-  // 자막 모양 — 앱의 템플릿 값(src/core/caption-style.ts). 크기는 1080 높이 기준이고, 왼쪽 영상이 곧 미리보기다
-  var BASE = { size: 52, bold: true, color: '#ffffff', outline: 1, shadow: 4, box: false, align: 'bottom', margin: 150 };
+  // 자막 모양 — 앱의 템플릿 둘(src/core/caption-style.ts)과 손잡이. 크기는 1080 높이 기준이고, 왼쪽 영상이 곧 미리보기다
   var TPL = {
-    outline: [{}, '브이로그 · 인터뷰의 말 자막이에요. 가볍고 어떤 배경에서도 읽혀요.'],
-    yellow: [{ color: '#ffd84d' }, '기본과 같은 꼴에 색만 노랑이에요. 말하는 사람을 가르거나 속마음 · 덧붙임에 써요.'],
-    effect: [{ size: 84, outline: 2, shadow: 7, align: 'middle', margin: 0 }, '상황 · 효과음 자막이에요. 화면 가운데에 크게, 그림자를 진하게.'],
-    box: [{ box: true, outline: 10, shadow: 0, bold: false, size: 46, margin: 120 }, '배경이 밝거나 복잡해 글자가 묻힐 때 가장 잘 읽혀요.'],
-    minimal: [{ size: 40, bold: false, shadow: 3, margin: 90 }, '화면을 가리면 안 될 때 써요. 강의 · 설명 영상에 잘 맞아요.'],
-    top: [{ align: 'top', margin: 90 }, '아래에 다른 그래픽이 있을 때 위로 올려요.'],
+    outline: [{ outline: 4, shadow: 2, box: false }, '글자에 테두리를 둘러요. 어떤 배경에서도 읽혀요.'],
+    box: [{ outline: 12, shadow: 0, box: true }, '반투명 검은 띠 위에 글자를 얹어요. 배경이 복잡해 글자가 묻힐 때 가장 잘 읽혀요.'],
   };
-  var vbox = document.querySelector('.vbox'), capBox = document.querySelector('[data-capbox-main]'), cap = document.querySelector('[data-cap-main]'), tpl = 'outline';
-  var tplNote = document.querySelector('[data-tpl-note]');
+  var look = { tpl: 'outline', size: 50, color: '#ffffff', pos: 14 };
+  var vbox = document.querySelector('.vbox'), capBox = document.querySelector('[data-capbox-main]'), cap = document.querySelector('[data-cap-main]');
+  var stylePanel = document.querySelector('[data-panel="style"]'), tplNote = stylePanel.querySelector('[data-tpl-note]');
   function styleCap() {
-    var st = Object.assign({}, BASE, TPL[tpl][0]), k = vbox.clientHeight / 1080, px = function (v) { return (v * k).toFixed(2) + 'px'; };
-    cap.style.cssText = 'font-size:' + px(st.size) + ';font-weight:' + (st.bold ? 600 : 400) + ';color:' + st.color + ';line-height:1.3;' +
-      (st.box ? 'background:rgba(0,0,0,.55);padding:' + px(st.outline * .6) + ' ' + px(st.outline) + ';border-radius:' + px(4) + ';'
-              : st.outline ? '-webkit-text-stroke:' + px(st.outline * 2) + ' #1a1a1a;paint-order:stroke fill;' : '') +
-      (st.shadow ? 'text-shadow:' + px(st.shadow * .6) + ' ' + px(st.shadow * .6) + ' ' + px(st.shadow) + ' #000;' : '');
-    capBox.style.top = capBox.style.bottom = capBox.style.transform = '';
-    if (st.align === 'bottom') capBox.style.bottom = px(st.margin);
-    else if (st.align === 'top') capBox.style.top = px(st.margin);
-    else { capBox.style.top = '50%'; capBox.style.transform = 'translateY(-50%)'; }
-    tplNote.textContent = TPL[tpl][1];
+    var t = TPL[look.tpl][0], k = vbox.clientHeight / 1080, px = function (v) { return (v * k).toFixed(2) + 'px'; };
+    cap.style.cssText = 'font-size:' + px(look.size) + ';font-weight:700;color:' + look.color + ';line-height:1.3;letter-spacing:-.02em;' +
+      (t.box ? 'background:rgba(12,12,12,.62);padding:' + px(t.outline * .5) + ' ' + px(t.outline) + ';border-radius:' + px(4) + ';'
+             : '-webkit-text-stroke:' + px(t.outline * 2) + ' #111;paint-order:stroke fill;') +
+      (t.shadow ? 'text-shadow:0 ' + px(t.shadow) + ' ' + px(t.shadow * 2) + ' #000;' : '');
+    capBox.style.top = capBox.style.transform = '';
+    capBox.style.bottom = px(look.pos / 100 * 1080);
+    tplNote.textContent = TPL[look.tpl][1];
+    stylePanel.querySelector('[data-size-v]').textContent = look.size + 'px';
+    stylePanel.querySelector('[data-pos-v]').textContent = look.pos + '%';
   }
-  document.querySelector('[data-tpl]').addEventListener('click', function (e) {
-    var b = e.target.closest('button');
-    if (!b) return;
-    tpl = b.dataset.t;
-    this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-    styleCap(); paint();
-  });
+  function pick(group, attr, key) {
+    stylePanel.querySelector(group).addEventListener('click', function (e) {
+      var b = e.target.closest('button');
+      if (!b) return;
+      look[key] = b.dataset[attr];
+      this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+      styleCap(); paint();
+    });
+  }
+  pick('[data-tpl]', 't', 'tpl');
+  pick('[data-color]', 'c', 'color');
+  stylePanel.querySelector('[data-size]').addEventListener('input', function () { look.size = +this.value; styleCap(); paint(); });
+  stylePanel.querySelector('[data-pos]').addEventListener('input', function () { look.pos = +this.value; styleCap(); paint(); });
   if ('ResizeObserver' in window) new ResizeObserver(styleCap).observe(vbox);
   styleCap();
 
-  // 재생 — 영상 하나를 모두가 같이 쓴다. 원본은 그대로, 띵컷 후는 켜 둔 컷을 건너뛴다(앱의 [편집 후]와 같다)
-  var media = document.querySelector('[data-media]'), mode = 'raw', ticking = false, preview = null, lastT = 0, started = false;
+  // 재생 — 영상 하나를 모두가 같이 쓴다. 편집 후는 켜 둔 컷을 건너뛰고, 원본은 그대로(앱의 [편집 후 · 원본])
+  var media = document.querySelector('[data-media]'), mode = 'edit', ticking = false, preview = null, lastT = 0, started = false;
   // 통째로 받아 blob 으로 튼다 — 범위 요청을 못 받는 서버(파이썬 http.server 등)에서는 옮겨 보지 못한다. 3MB 남짓이다.
   fetch(media.dataset.src).then(function (r) { return r.blob(); }).then(function (b) { media.src = URL.createObjectURL(b); })
     .catch(function () { media.src = media.dataset.src; });
@@ -1047,19 +1086,12 @@ footer p + p { margin-top: 6px; }
     var cue = cueAt(t), active = playing || t > 0;
     cap.textContent = cue && active ? (mode === 'edit' ? cueText(cue) : cue.text) : '';
     if (miniCap) miniCap.textContent = cue ? cue.text : '';
-    // 지금 줄: 잘린 곳 탭은 정적 칸까지, 자막 탭은 자막 줄만
-    var key = !active ? null : inCut && !cue ? 'g' + CUTS.indexOf(inCut) : cue ? 'c' + CUES.indexOf(cue) : null;
+    var key = active && cue ? CUES.indexOf(cue) : null;
     if (key !== nowKey) {
-      ann.querySelectorAll('.an-row').forEach(function (r) {
-        var k = r.dataset.gap !== undefined ? 'g' + r.dataset.gap : 'c' + r.dataset.ci;
-        r.classList.toggle('now', k === key);
-        if (k === key && playing) follow(r);
-      });
       CUES.forEach(function (c) { c.row.classList.toggle('now', c === cue && active); });
       if (cue && playing) follow(cue.row);
       nowKey = key;
     }
-    tbody.querySelectorAll('tr').forEach(function (tr) { tr.classList.toggle('now', playing && CUTS[+tr.dataset.i] === inCut); });
   }
   function tick() {
     var t = media.currentTime;
@@ -1118,31 +1150,36 @@ footer p + p { margin-top: 6px; }
 
   function render() {
     var sum = cutSum(), on = CUTS.filter(function (c) { return c.on; }).length;
-    marks();
     document.querySelector('[data-len]').textContent = fmt(TOTAL - sum);
     document.querySelector('[data-saved]').textContent = on ? on + '곳에서 ' + Math.round(sum) + '초를 덜어 냈어요' : '하나도 자르지 않았어요';
-    tbody.querySelectorAll('tr').forEach(function (tr) {
-      var c = CUTS[+tr.dataset.i];
-      tr.hidden = (filter && c.r !== filter) || (ambOnly && !c.amb);
-      tr.classList.toggle('off', !c.on);
-      tr.querySelector('.ct-tgl').setAttribute('aria-pressed', c.on);
-    });
-    CUES.forEach(function (c) {
-      if (!c.inp) return;
-      var left = cueText(c);
-      if (!c.edited && document.activeElement !== c.inp) c.inp.value = left || c.first;
-      c.row.classList.toggle('cut', left === '');
-      c.inp.readOnly = left === '';
-      c.sfxText.textContent = left || c.first;
-    });
-    ctm.querySelector('[data-applied]').textContent = on + ' / ' + CUTS.length + ' 적용';
-    ctm.querySelector('[data-sum]').innerHTML = '1:15 → <b>' + fmt(TOTAL - sum) + '</b> · ' + fmt(sum) + ' 줄어듦';
+    CUES.forEach(drawRow);
+    // 요약 한 줄 — 켜진 말 컷만 센다(무음은 타임라인이 보여 준다). 앱의 #capCutSum
+    var said = {};
+    CUES.forEach(function (c) { Object.keys(WORDCUT[c.i] || {}).forEach(function (j) { var k = WORDCUT[c.i][j]; if (CUTS[k].on) said[k] = 1; }); });
+    var n = Object.keys(said).length;
+    cutsumEl.innerHTML = (n ? '<span class="ln"></span>반복 <b>' + n + '</b>' : '') + '<span class="grow"></span>잘린 말을 누르면 살아나요';
     lanes();
   }
-  drawAnn();
   render();
 })();
 </script>
 <script data-goatcounter="https://ddingcut.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+// 휴대폰이면 받기 대신 PC 로 주소 보내기 · 데모 영상이 멈춰 있으면 큰 ▶
+(function () {
+  if (/Android|iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.classList.add('is-phone');
+  document.querySelectorAll('[data-send]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var url = 'https://myoungji-kim.github.io/ddingcut/';
+      if (navigator.share) navigator.share({ title: '띵컷 — PC 에서 받기', url: url }).catch(function () {});
+      else navigator.clipboard.writeText(url).then(function () { b.textContent = '주소를 복사했어요'; });
+    });
+  });
+  var v = document.querySelector('[data-media]'), sp = document.querySelector('[data-stage-play]');
+  function paint() { sp.hidden = !v.paused; }
+  sp.addEventListener('click', function () { document.querySelector('[data-play]').click(); });
+  v.addEventListener('play', paint); v.addEventListener('pause', paint);
+})();
+</script>
 </body>
 </html>
