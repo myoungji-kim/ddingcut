@@ -1036,9 +1036,12 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
     if (!input || !btn) return;
     btn.classList.replace('btn-s', 'btn-p');
     // 앱의 [샘플]은 글만 붙인다 — 문서에서 먼저 가로채 영상째 넣는다(튜토리얼의 [샘플로 계속]도 이 단추를 누른다).
+    var asked = false;
     doc.addEventListener('click', function (e) {
       if (!e.target.closest('#loadSample')) return;
       e.stopPropagation();
+      if (asked) return; // 두 번 누르면 같은 영상이 클립 두 개가 된다
+      asked = true;
       Promise.all(['media/sample.mp4', 'app/sample.json'].map(function (u) {
         return fetch(u).then(function (r) { return r.blob(); });
       })).then(function (b) {
@@ -1047,7 +1050,7 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
         dt.items.add(new w.File([b[1]], 'sample.json'));
         input.files = dt.files;
         input.dispatchEvent(new w.Event('change'));
-      });
+      }).catch(function () { asked = false; });
     }, true);
   });
   document.querySelectorAll('[data-pop]').forEach(function (b) { b.addEventListener('click', function () { pop.showModal(); frame.src = 'app/cut-planner.html'; }); });
