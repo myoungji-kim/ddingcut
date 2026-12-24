@@ -627,7 +627,7 @@ mark { color: inherit; background: linear-gradient(var(--mark), var(--mark)) 0 8
 .narrow { max-width: 760px; margin: 48px auto 0; }
 .final { padding: 120px 0; } .final h2 { font-size: 44px; font-weight: 800; }
 .final p { color: var(--fg-2); }
-footer { margin-top: 0; border: 0; padding: 40px 0 64px; text-align: center; }
+footer { margin-top: 0; border: 0; padding: 40px 0 64px; text-align: center; text-wrap: balance; }
 
 @media (max-width: 1000px) { .hero { grid-template-columns: 1fr; gap: 32px; } .gal { max-width: 560px; margin: 0 auto; width: 100%; } }
 @media (max-width: 860px) {
@@ -749,7 +749,7 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
 <body>
 <div class="top">
   <a class="brand" href="#"><img src="favicon.png" alt="">띵컷</a>
-  <nav><a href="#listen">들어 보기</a><a href="#h-start">시작하기</a><a href="#install">자주 묻는 것</a><a class="pill" href="#get">무료로 받기</a></nav>
+  <nav><a href="#listen">체험하기</a><a href="#h-start">시작하기</a><a href="#install">자주 묻는 것</a><a class="pill" href="#get">무료로 받기</a></nav>
 </div>
 
 <header class="wrap hero">
@@ -895,7 +895,8 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
   </div>
 
   <footer>
-    <p>자막은 OpenAI 의 Whisper large-v3-turbo 모델을 <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> 로 돌려 만들어요(둘 다 MIT). 글꼴은 <a href="https://github.com/wanteddev/wanted-sans">Wanted Sans</a> · <a href="https://github.com/orioncactus/pretendard">Pretendard</a> · Paperlogy(SIL OFL 1.1). 샘플 소리는 띵컷을 만든 띵지로그의 개발기 원본 촬영본이에요.</p>
+    <p>자막은 OpenAI 의 Whisper large-v3-turbo 모델을 <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> 로 돌려 만들어요(둘 다 MIT).</p>
+    <p>글꼴은 <a href="https://github.com/wanteddev/wanted-sans">Wanted Sans</a> · <a href="https://github.com/orioncactus/pretendard">Pretendard</a> · Paperlogy(SIL OFL 1.1). 샘플 소리는 띵컷을 만든 띵지로그의 개발기 원본 촬영본이에요.</p>
     <p>Premiere Pro 는 Adobe 의 상표이고, 띵컷은 Adobe 와 관계없는 개인 프로젝트예요. · <a href="https://github.com/myoungji-kim/ddingcut">GitHub</a> · <a href="https://github.com/myoungji-kim/ddingcut/blob/main/NOTICE.md">이용 조건 · 오픈소스 고지</a></p>
   </footer>
 </div>
