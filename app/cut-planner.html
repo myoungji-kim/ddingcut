@@ -615,6 +615,20 @@ if (/[?&]embed\b/.test(location.search)) {
 .select { position: relative; }
 .select select { appearance: none; -webkit-appearance: none; padding-right: 34px; cursor: pointer; }
 .select .i { position: absolute; right: 12px; top: 8px; color: var(--fg-3); pointer-events: none; }
+/* 펼친 목록도 .tl-menu 모양으로. base-select 를 모르는 브라우저(Firefox·Safari)는 운영체제 목록 그대로 둔다. */
+@supports (appearance: base-select) {
+  .select select, .select select::picker(select) { appearance: base-select; }
+  .select select { display: flex; align-items: center; }
+  .select select::picker-icon, .select option::checkmark { display: none; }
+  .select select::picker(select) {
+    margin-block: var(--sp-2); padding: var(--sp-2);
+    background: var(--bg-1); border: 1px solid var(--line-2); border-radius: var(--r-md); box-shadow: var(--shadow-2);
+  }
+  .select option { min-height: var(--h-ctl); padding: 0 var(--sp-4); border-radius: var(--r-sm); font-size: var(--fs-13); color: var(--fg-1); }
+  .select option:hover, .select option:focus-visible { background: var(--bg-3); }
+  .select option:focus-visible { outline-offset: -2px; }
+  .select option:checked { background: var(--sel); box-shadow: var(--sel-ring); font-weight: var(--fw-strong); }
+}
 .fld { display: flex; flex-direction: column; gap: var(--sp-4); }
 .lbl { display: flex; align-items: center; gap: var(--sp-3); font-size: var(--fs-12); font-weight: var(--fw-strong); color: var(--fg-2); }
 .note { font-size: var(--fs-12); line-height: 1.55; color: var(--fg-3); }
