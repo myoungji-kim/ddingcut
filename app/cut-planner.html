@@ -620,7 +620,10 @@ if (/[?&]embed\b/.test(location.search)) {
   .select select, .select select::picker(select) { appearance: base-select; }
   .select select { display: flex; align-items: center; }
   .select select::picker-icon, .select option::checkmark { display: none; }
+  /* 크로미움 기본(most-block-size)은 아래에 자리가 있어도 넓은 쪽으로 펼쳐, 화면 아래 절반의 상자는 늘 위로 열린다.
+     normal 은 아래부터 대 보고 넘칠 때만 위로 뒤집는다. max-height 가 stretch 면 넘치지 않고 줄어들기만 해 뒤집히지 않는다. */
   .select select::picker(select) {
+    position-try-order: normal; max-height: min(320px, 100vh - 16px);
     margin-block: var(--sp-2); padding: var(--sp-2);
     background: var(--bg-1); border: 1px solid var(--line-2); border-radius: var(--r-md); box-shadow: var(--shadow-2);
   }
