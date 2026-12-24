@@ -599,10 +599,14 @@ mark { color: inherit; background: linear-gradient(var(--mark), var(--mark)) 0 8
 .stats span { font-size: 15px; color: var(--fg-2); }
 
 /* 프리미어로 */
-.send { display: grid; grid-template-columns: 250px 44px 1fr; gap: 20px; align-items: center; max-width: 960px; margin: 56px auto 0; }
-.send .from { padding: 30px 24px; border-radius: 24px; background: var(--card); box-shadow: var(--soft); text-align: center; font-size: 14px; color: var(--fg-3); }
-.send .from img { width: 60px; border-radius: 15px; }
-.send .from i { display: block; margin: 18px 0 10px; padding: 13px 0; border-radius: 12px; background: var(--btn); color: var(--on-btn); font-style: normal; font-size: 15px; font-weight: 600; }
+.send { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1.25fr); gap: 20px; align-items: center; max-width: 960px; margin: 56px auto 0; }
+.send .from { align-self: stretch; border: 1px solid var(--edge); display: flex; flex-direction: column; padding: 22px; border-radius: 24px; background: #fff; box-shadow: var(--lift); overflow: hidden; }
+.send .from p { margin-bottom: 14px; font-size: 14px; color: var(--fg-1); }
+.send .from .tr { display: grid; grid-template-columns: 52px minmax(0, 1fr); align-items: center; margin-top: 7px; font-size: 13px; color: var(--fg-2); }
+.send .from img { display: block; width: 100%; height: auto; border-radius: 5px; }
+.send .from .tr:last-of-type { margin-bottom: 16px; }
+.send .from b { margin-top: auto; padding: 10px 0; border-radius: 10px; background: var(--grad); color: var(--on-brand); font-size: 14px; font-weight: 600; text-align: center; cursor: default; }
+.send .pr { align-self: stretch; display: grid; align-content: space-between; }
 .send .ar { font-size: 30px; color: var(--brand); text-align: center; }
 .pr { padding: 22px; border-radius: 24px; background: #1B1B1F; color: #B9B9C3; box-shadow: var(--soft); font-size: 13px; }
 .pr p { margin-bottom: 14px; color: #EDEDF0; font-size: 14px; }
@@ -653,7 +657,7 @@ section .lead, .demo + .note { text-wrap: balance; }
 @media (max-width: 600px) { .wrap.hero { padding-left: 16px; padding-right: 16px; } .slide .tape { height: 58px; background-size: 48px 58px; } .slide .in { gap: 18px; } }
 mark, .nb { white-space: nowrap; }
 @media (max-width: 860px) { .send, .row2, .ways { grid-template-columns: minmax(0, 1fr); } }
-@media (max-width: 600px) { .slide .in { justify-content: flex-start; padding: 18px 20px; gap: 12px; } .slide .tape { height: 48px; background-size: 48px 48px; } .slide .say { font-size: 14px; line-height: 1.7; } .slide .ttl { padding: 22px 16px 20px; } .pr { padding: 16px; } .pr .tr { grid-template-columns: 44px minmax(0, 1fr); } .pr .tr i { min-width: 0; padding: 0 5px; font-size: 11px; } }
+@media (max-width: 600px) { .slide .in { justify-content: flex-start; padding: 18px 20px; gap: 12px; } .slide .tape { height: 48px; background-size: 48px 48px; } .slide .say { font-size: 14px; line-height: 1.7; } .slide .ttl { padding: 22px 16px 20px; } .pr, .send .from { padding: 16px; } .pr .tr, .send .from .tr { grid-template-columns: 34px minmax(0, 1fr); } .pr .tr i { flex: 1; min-width: 0; padding: 0 4px; font-size: 11px; } .pr .tr i:first-child { flex: 1.1; } }
 /* 무채색: 산호색은 로고에만, 따라 한 티가 나는 장식은 뺀다 */
 :root { --paper: #F7F7F8; --card: #FFFFFF; --tint: #EFEFF2; --slash: #E2E2E6; --brand: #17171A; --on-brand: #FFFFFF; --soft: 0 8px 24px rgba(16,16,24,.07), 0 1px 3px rgba(16,16,24,.05); }
 @media (max-width: 0px) { :root { --paper: #0F0F11; --card: #19191C; --tint: #212125; --slash: #2C2C32; --brand: #EDEDF0; --on-brand: #111113; --soft: 0 8px 24px rgba(0,0,0,.35); } }
@@ -686,7 +690,7 @@ mark { background: none; }
 @media (max-width: 0px) { :root { --glass: rgba(255,255,255,.06); --edge: rgba(255,255,255,.12); --glow1: #1B2142; --glow2: #251C3D; --glow3: #122833; --lift: 0 14px 36px -18px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08); } }
 body { background: radial-gradient(60% 420px at 0% 120px, var(--glow1), transparent 70%), radial-gradient(55% 460px at 100% 620px, var(--glow2), transparent 70%), radial-gradient(65% 420px at 15% 1150px, var(--glow3), transparent 70%), var(--paper); background-size: 100% 1500px; }
 .band-w, .band-t, .final { background: transparent; }
-.how li, .demo, .send .from, .pane, .narrow, .shot-app, .top .pill ~ x { background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--lift); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+.how li, .demo, .pane, .narrow, .shot-app, .top .pill ~ x { background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--lift); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
 .top { position: sticky; top: 0; z-index: 30; background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
 .shot-app { padding: 10px; }
 .shot-app img { border-radius: 12px; display: block; }
@@ -697,7 +701,7 @@ body { background: radial-gradient(60% 420px at 0% 120px, var(--glow1), transpar
 /* 밝은 색: 파랑·보라·민트를 옅게, 단추와 번호에만 조금 진하게 */
 :root { --glow1: #E6ECFF; --glow2: #E9EBFF; --glow3: #EEF3FF; --grad: linear-gradient(#5266E0, #5266E0); --brand: #5266E0; --on-brand: #FFFFFF; --mark: #DCE2FB; }
 @media (max-width: 0px) { :root { --glow1: #1C2650; --glow2: #2B1F4A; --glow3: #10303A; --grad: linear-gradient(120deg, #8FA6FF, #B79BFF); --brand: #9AA8FF; --on-brand: #10111F; } }
-.btn, .top .pill, .send .from i { background: var(--grad); color: var(--on-brand); border-color: transparent; }
+.btn, .top .pill { background: var(--grad); color: var(--on-brand); border-color: transparent; }
 .how li::before { background: var(--grad); color: var(--on-brand); border: 0; }
 .how li:nth-child(n+3) .once, .how .once { color: var(--brand); }
 .head h2::after, .final h2::after { content: ""; display: block; width: 40px; height: 4px; margin: 16px auto 0; border-radius: 4px; background: var(--grad); }
@@ -807,7 +811,7 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
 <section class="band-t"><div class="wrap">
   <div class="head"><h2>프리미어로 바로 보내요</h2><p class="lead">프리미어를 켜 두고 누르면 새 시퀀스가 자막까지 올라간 채 열려요. 작업하던 시퀀스는 그대로예요.</p></div>
   <div class="send">
-    <div class="from"><img src="icon.png" alt=""><i>프리미어로 보내기</i>띵컷 내보내기 탭</div>
+    <div class="from"><p>띵컷 타임라인</p><div class="tr">원본<img src="img/track-voice.png" alt="띵컷 타임라인의 원본 줄. 반복한 말은 분홍색, 무음은 회색으로 잘릴 곳이 표시되어 있다" width="810" height="148" loading="lazy"></div><div class="tr">자막<img src="img/track-caption.png" alt="같은 구간의 자막 줄. 남는 말에만 자막이 있다" width="810" height="64" loading="lazy"></div><b>프리미어로 보내기</b></div>
     <div class="ar" aria-hidden="true">→</div>
     <div class="pr" aria-hidden="true"><p>프리미어 새 시퀀스</p>
       <div class="tr">자막<div><i style="--w:3;--c:#B5702B">그래서 제가 영상을</i><i style="--w:3;--c:#B5702B">한 이틀은 붙잡고</i><i style="--w:2;--c:#B5702B">최소 100분이죠</i></div></div>
