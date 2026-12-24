@@ -42,7 +42,7 @@
 - 소스: <https://github.com/FFmpeg/FFmpeg> (쓰는 정확한 판은 `ffmpeg -version`의 첫 줄에 적혀 있어요)
 - 윈도 빌드를 만든 곳(스크립트 · 함께 든 라이브러리의 소스 안내): <https://github.com/BtbN/FFmpeg-Builds>
 - 맥 빌드를 만든 곳: <https://ffmpeg.martin-riedl.de>
-- 위에서 소스를 구할 수 없으면 [문의](https://github.com/myoungji-kim/ddingcut/issues/new)로 요청해 주세요. 이 판을 낸 날부터 3년 동안 보내 드려요.
+- 위에서 소스를 구할 수 없으면 [문의](https://docs.google.com/forms/d/e/1FAIpQLSd2314k81K50JMC6Rwv-b1DKJPaS_r3S4v5OIFmmxuEBM4D0g/viewform)로 요청해 주세요. 이 판을 낸 날부터 3년 동안 보내 드려요.
 
 ## 상표
 
