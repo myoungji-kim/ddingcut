@@ -1013,7 +1013,7 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
   s.addEventListener('scroll', function () { var at = Math.round(s.scrollLeft / s.clientWidth); d.forEach(function (b, i) { b.setAttribute('aria-current', i === at); }); });
 })();
 </script>
-<dialog id="app-pop" aria-label="띵컷 체험"><div class="bar"><b>띵컷 체험</b><span>샘플 영상이 들어 있어요. 가져오기 · 내보내기는 설치한 띵컷에서 돼요.</span><button type="button" data-close>닫기 ✕</button></div><iframe title="띵컷"></iframe></dialog>
+<dialog id="app-pop" aria-label="띵컷 체험"><div class="bar"><b>띵컷 체험</b><span>샘플 영상이 들어 있어요. 가져오기 · 내보내기는 설치한 띵컷에서 돼요.</span><button type="button" data-close aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><iframe title="띵컷"></iframe></dialog>
 <style>
 .peek { display: block; width: 100%; margin: 36px 0 0; padding: 10px; cursor: pointer; border-radius: 20px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--lift); } .peek img { display: block; width: 100%; height: auto; border-radius: 12px; }
 @media (max-width: 900px) { .peek { pointer-events: none; padding: 5px; } }
@@ -1022,7 +1022,8 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
 #app-pop[open] { display: flex; flex-direction: column; }
 #app-pop::backdrop { background: rgba(10,10,20,.6); backdrop-filter: blur(6px); }
 #app-pop .bar { display: flex; align-items: center; gap: 12px; padding: 8px 16px; } #app-pop .bar span { color: var(--fg-3); font-size: 14px; }
-#app-pop .bar button { margin-left: auto; font: inherit; border: 0; background: var(--bg-3); color: inherit; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+#app-pop .bar button { flex: none; margin-left: auto; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--fg-2); cursor: pointer; }
+#app-pop .bar button:hover { background: color-mix(in srgb, var(--fg-1) 8%, transparent); color: var(--fg-1); }
 #app-pop iframe { flex: 1; border: 0; width: 100%; }
 .big span { display: none; margin-top: 8px; color: var(--fg-3); font-size: 15px; }
 @media (max-width: 900px) { .big .btn { display: none; } .big span { display: block; } }
