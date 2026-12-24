@@ -68,5 +68,5 @@ GitHub 계정이 있다면 [문제 신고](https://github.com/myoungji-kim/dding
 
 <sub>이 저장소에는 설치 파일 · 소개 페이지 · 문제 신고만 있어요. 프로그램의 소스는 공개하지 않아요.
 자막은 OpenAI 의 Whisper large-v3-turbo 모델을 [faster-whisper](https://github.com/SYSTRAN/faster-whisper)로 돌려 만들어요(둘 다 MIT).
-글꼴은 [Pretendard](https://github.com/orioncactus/pretendard)(SIL OFL 1.1, `fonts/OFL.txt`).
+글꼴은 프로그램이 [Pretendard](https://github.com/orioncactus/pretendard)(SIL OFL 1.1, `fonts/OFL.txt`), 소개 페이지가 [Wanted Sans](https://github.com/wanteddev/wanted-sans)(SIL OFL 1.1, `fonts/OFL-wanted-sans.txt`).
 Premiere Pro 는 Adobe 의 상표이고, 띵컷은 Adobe 와 관계없는 개인 프로젝트예요.</sub>

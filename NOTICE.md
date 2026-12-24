@@ -33,6 +33,7 @@
 | [Whisper large-v3-turbo](https://github.com/openai/whisper) | 말을 글로 | MIT |
 | NVIDIA CUDA 런타임(cuBLAS · cuDNN · NVRTC) | 그래픽카드로 빠르게 | NVIDIA 라이선스. **쓰는 분의 컴퓨터에서 직접 내려받고, 띵컷이 다시 배포하지 않아요** |
 | [Pretendard](https://github.com/orioncactus/pretendard) | 글꼴 | SIL OFL 1.1 (`fonts/OFL.txt`) |
+| [Wanted Sans](https://github.com/wanteddev/wanted-sans) | 소개 페이지 글꼴 | SIL OFL 1.1 (`fonts/OFL-wanted-sans.txt`) |
 | [Paperlogy](https://freesentation.blog/paperlogy) | 자막 글꼴 | SIL OFL 1.1 (`fonts/OFL-paperlogy.txt`) |
 
 ### FFmpeg 소스 안내

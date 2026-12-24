@@ -22,8 +22,8 @@
 <style>
 /* 색은 띵컷 앱(web/ps.css)의 토큰을 옮겨 온 것이다. 받아서 켰을 때 같은 얼굴이어야 한다.
    앱의 규칙도 따른다: 파랑은 쓰지 않는다(앱에서 "재생 위치"만 뜻한다), 주 단추는 밝기로, 굵기는 400 · 600. */
-@font-face { font-family: 'Pretendard'; font-weight: 400; font-display: swap; src: url(fonts/pretendard-400.woff2) format('woff2'); }
-@font-face { font-family: 'Pretendard'; font-weight: 600; font-display: swap; src: url(fonts/pretendard-600.woff2) format('woff2'); }
+@font-face { font-family: 'Wanted Sans'; font-weight: 400; font-display: swap; src: url(fonts/wanted-sans-400.woff2) format('woff2'); }
+@font-face { font-family: 'Wanted Sans'; font-weight: 600; font-display: swap; src: url(fonts/wanted-sans-600.woff2) format('woff2'); }
 :root {
   --bg-0: #F1F1F3; --bg-1: #FFFFFF; --bg-2: #F6F6F8; --line: #E8E8EC; --line-2: #D3D3D9;
   --fg-1: #17171A; --fg-2: #4A4A53; --fg-3: #62626C; --fg-4: #A3A3AC;
@@ -48,7 +48,7 @@
 html { scroll-behavior: smooth; }
 body {
   margin: 0; background: var(--bg-0); color: var(--fg-1);
-  font: 400 17px/1.7 'Pretendard', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  font: 400 17px/1.7 'Wanted Sans', -apple-system, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
   word-break: keep-all; -webkit-font-smoothing: antialiased;
 }
 a { color: inherit; text-underline-offset: 3px; }
@@ -270,7 +270,7 @@ button.tag { cursor: pointer; }
 @keyframes ping { 40% { transform: scale(1.18); } }
 
 /* 자막 모양 — 미리보기는 1080 높이 기준 값을 틀 높이에 맞춰 줄인다(앱의 captionCss 와 같은 셈) */
-.cap { text-align: center; word-break: keep-all; font-family: 'Pretendard', sans-serif; }
+.cap { text-align: center; word-break: keep-all; font-family: 'Wanted Sans', sans-serif; }
 
 /* ④ 프리미어 */
 .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; counter-reset: s; }
@@ -410,7 +410,7 @@ section { padding-top: 128px; }
 .pic-play::before { content: ''; width: 14px; height: 14px; border-radius: 50%; background: var(--fg-1); }
 .pic-files { display: flex; gap: 10px; }
 .pic-file { width: 70px; padding: 12px 0 10px; border-radius: 8px; background: var(--bg-3); text-align: center; font-family: var(--mono); font-size: 13px; color: var(--fg-1); }
-.pic-file small { display: block; margin-top: 4px; font-family: 'Pretendard', sans-serif; color: var(--fg-3); font-size: 11px; }
+.pic-file small { display: block; margin-top: 4px; font-family: 'Wanted Sans', sans-serif; color: var(--fg-3); font-size: 11px; }
 
 /* 할 수 있는 것 — 카드마다 작은 화면 + 한 줄 */
 .can { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
@@ -505,7 +505,7 @@ button.x:hover { box-shadow: none; color: var(--fg-1); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 
 /* ── 상품 상세처럼 읽히는 구성 ── */
-@font-face { font-family: 'Pretendard'; font-weight: 800; font-display: swap; src: url(fonts/pretendard-800.woff2) format('woff2'); }
+@font-face { font-family: 'Wanted Sans'; font-weight: 800; font-display: swap; src: url(fonts/wanted-sans-800.woff2) format('woff2'); }
 :root { --paper: #FFFCFA; --card: #FFFFFF; --tint: #FFEFEE; --slash: #FFDFDE; --brand: #D11A4B; --on-brand: #FFFFFF; --mark: #FFC4C6;
   --soft: 0 10px 30px rgba(120, 30, 50, .08), 0 1px 3px rgba(120, 30, 50, .05); }
 @media (max-width: 0px) { :root { --paper: #131113; --card: #1D1A1D; --tint: #231A1D; --slash: #2E2125; --brand: #FF7D95; --on-brand: #2A0711; --mark: #6B2B3B;
@@ -543,7 +543,7 @@ mark { color: inherit; background: linear-gradient(var(--mark), var(--mark)) 0 8
 .slide .ttl small { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 600; letter-spacing: 0; }
 .slide .in { flex: 1; padding: 30px 32px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
 .strip b { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--fg-2); }
-.strip b span { font: 600 22px 'Pretendard'; color: var(--fg-1); }
+.strip b span { font: 600 22px 'Wanted Sans'; color: var(--fg-1); }
 .tape { position: relative; height: 62px; border-radius: 10px; overflow: hidden; background: var(--bg-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='62'%3E%3Cg fill='%239A9AA5'%3E%3Crect x='1' y='22' width='3' height='18' rx='1.5'/%3E%3Crect x='7' y='14' width='3' height='34' rx='1.5'/%3E%3Crect x='13' y='25' width='3' height='12' rx='1.5'/%3E%3Crect x='19' y='10' width='3' height='42' rx='1.5'/%3E%3Crect x='25' y='19' width='3' height='24' rx='1.5'/%3E%3Crect x='31' y='16' width='3' height='30' rx='1.5'/%3E%3Crect x='37' y='26' width='3' height='10' rx='1.5'/%3E%3Crect x='43' y='20' width='3' height='22' rx='1.5'/%3E%3C/g%3E%3C/svg%3E") 0 50% repeat-x; }
 .tape i { position: absolute; top: 0; bottom: 0; background: var(--silence); }
 .tape i.r { background: var(--repeat); }
@@ -713,7 +713,7 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
 .howto { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .howto li { display: flex; align-items: center; gap: 8px; padding: 10px 18px 10px 10px; border-radius: 999px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--lift); font-size: 15px; font-weight: 700; }
 .howto span { font-weight: 500; color: var(--fg-3); }
-.howto b, .play::after, .player .sg::after, [data-cutsum]::before { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--grad); color: var(--on-brand); font: 700 13px/1 'Pretendard', sans-serif; }
+.howto b, .play::after, .player .sg::after, [data-cutsum]::before { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--grad); color: var(--on-brand); font: 700 13px/1 'Wanted Sans', sans-serif; }
 .play, .player .sg { position: relative; overflow: visible; }
 .play::after, .player .sg::after { position: absolute; top: -8px; right: -10px; content: "1"; }
 .player .sg::after { content: "2"; }
@@ -738,7 +738,7 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
 :root { color-scheme: light; }
 @font-face { font-family: 'Cap'; src: url(fonts/caption-paperlogy.woff2) format('woff2'); font-weight: 800; font-display: swap; }
 .rows .ui-frame { background: linear-gradient(160deg, #8FB6FF 0%, #B9A6F5 55%, #F6C9B8 100%); }
-.rows .ui-frame .cp { font-family: 'Cap', 'Pretendard', sans-serif; font-weight: 800; font-size: 26px; color: #fff; -webkit-text-stroke: 0; text-shadow: 0 2px 0 rgba(30,25,70,.55), 0 4px 18px rgba(30,25,70,.45); }
+.rows .ui-frame .cp { font-family: 'Cap', 'Wanted Sans', sans-serif; font-weight: 800; font-size: 26px; color: #fff; -webkit-text-stroke: 0; text-shadow: 0 2px 0 rgba(30,25,70,.55), 0 4px 18px rgba(30,25,70,.45); }
 @media (max-width: 600px) { .rows .ui-frame .cp { font-size: 19px; } }
 </style>
 <style>
@@ -895,7 +895,7 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
   </div>
 
   <footer>
-    <p>자막은 OpenAI 의 Whisper large-v3-turbo 모델을 <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> 로 돌려 만들어요(둘 다 MIT). 글꼴은 <a href="https://github.com/orioncactus/pretendard">Pretendard</a> · Paperlogy(SIL OFL 1.1). 샘플 소리는 띵컷을 만든 띵지로그의 개발기 원본 촬영본이에요.</p>
+    <p>자막은 OpenAI 의 Whisper large-v3-turbo 모델을 <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> 로 돌려 만들어요(둘 다 MIT). 글꼴은 <a href="https://github.com/wanteddev/wanted-sans">Wanted Sans</a> · <a href="https://github.com/orioncactus/pretendard">Pretendard</a> · Paperlogy(SIL OFL 1.1). 샘플 소리는 띵컷을 만든 띵지로그의 개발기 원본 촬영본이에요.</p>
     <p>Premiere Pro 는 Adobe 의 상표이고, 띵컷은 Adobe 와 관계없는 개인 프로젝트예요. · <a href="https://github.com/myoungji-kim/ddingcut">GitHub</a> · <a href="https://github.com/myoungji-kim/ddingcut/blob/main/NOTICE.md">이용 조건 · 오픈소스 고지</a></p>
   </footer>
 </div>
