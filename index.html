@@ -5,19 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>띵컷 — 무음 · 어음 · 반복 자동 컷편집, 프리미어로 바로</title>
 <meta name="description" content="말 없는 구간, 다시 한 말, ‘어’·‘음’을 잘라 두는 컷편집 프로그램. 컷과 자막을 프리미어 시퀀스로 가져가요. 무료, 가입 없이, 내 컴퓨터 안에서.">
-<link rel="canonical" href="https://myoungji-kim.github.io/ddingcut/">
+<link rel="canonical" href="https://ddingji.com/ddingcut/">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://myoungji-kim.github.io/ddingcut/">
+<meta property="og:url" content="https://ddingji.com/ddingcut/">
 <meta property="og:title" content="띵컷 — 알아서 잘라 두는 컷편집 프로그램">
 <meta property="og:description" content="무음 · 어음 · 반복을 잘라 두고 프리미어로 가져가요. 무료.">
-<meta property="og:image" content="https://myoungji-kim.github.io/ddingcut/img/og.png">
+<meta property="og:image" content="https://ddingji.com/ddingcut/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.png">
 <link rel="apple-touch-icon" href="icon.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"띵컷 (DDingCut)","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"url":"https://myoungji-kim.github.io/ddingcut/"}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"띵컷 (DDingCut)","applicationCategory":"MultimediaApplication","operatingSystem":"Windows 10, Windows 11, macOS 12+","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"url":"https://ddingji.com/ddingcut/"}
 </script>
 <style>
 /* 색은 띵컷 앱(web/ps.css)의 토큰을 옮겨 온 것이다. 받아서 켰을 때 같은 얼굴이어야 한다.
@@ -33,7 +33,7 @@
   --silence-soft: rgba(94, 115, 148, .14); --filler-soft: rgba(160, 122, 0, .14); --repeat-soft: rgba(194, 24, 91, .10);
   color-scheme: light;
 }
-@media (prefers-color-scheme: dark) {
+@media (max-width: 0px) {
   :root {
     --bg-0: #0F0F11; --bg-1: #17171A; --bg-2: #1E1E22; --line: #28282D; --line-2: #37373E;
     --fg-1: #EDEDF0; --fg-2: #ABABB4; --fg-3: #8F8F99; --fg-4: #56565E;
@@ -104,7 +104,7 @@ button.x:hover { box-shadow: 0 0 0 1.5px var(--fg-4); }
 
 /* 재생 — 파랑은 "지금"만 뜻한다(앱과 같다): 재생헤드와 지금 들리는 줄 */
 :root { --accent: #2360E8; --accent-soft: rgba(35, 96, 232, .09); }
-@media (prefers-color-scheme: dark) { :root { --accent: #4A7FF5; --accent-soft: rgba(64, 120, 255, .15); } }
+@media (max-width: 0px) { :root { --accent: #4A7FF5; --accent-soft: rgba(64, 120, 255, .15); } }
 .player { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; padding: 16px 28px; border-bottom: 1px solid var(--line); }
 .play { width: 44px; height: 44px; border-radius: 50%; border: 0; background: var(--btn); color: var(--on-btn); display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex: none; }
 .play svg { width: 16px; height: 16px; fill: currentColor; }
@@ -214,7 +214,7 @@ kbd { font: 13px ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; padd
    이름을 바꾼 까닭: 이 페이지에서 .seg · .pill 은 이미 다른 뜻으로 쓴다. */
 :root { --mono: ui-monospace, 'SF Mono', 'Cascadia Mono', Consolas, Menlo, monospace; --line-strong: #8A8A94;
   --sel: #FFFFFF; --sel-ring: 0 1px 2px rgba(16, 16, 24, .10), 0 0 0 1px #D3D3D9; }
-@media (prefers-color-scheme: dark) { :root { --line-strong: #66666F;
+@media (max-width: 0px) { :root { --line-strong: #66666F;
   --sel: #3E3E46; --sel-ring: 0 0 0 1px rgba(255, 255, 255, .06), 0 1px 2px rgba(0, 0, 0, .3); } }
 .mono { font-family: var(--mono); }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
@@ -503,20 +503,259 @@ button.x:hover { box-shadow: none; color: var(--fg-1); }
 }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* ── 상품 상세처럼 읽히는 구성 ── */
+@font-face { font-family: 'Pretendard'; font-weight: 800; font-display: swap; src: url(fonts/pretendard-800.woff2) format('woff2'); }
+:root { --paper: #FFFCFA; --card: #FFFFFF; --tint: #FFEFEE; --slash: #FFDFDE; --brand: #D11A4B; --on-brand: #FFFFFF; --mark: #FFC4C6;
+  --soft: 0 10px 30px rgba(120, 30, 50, .08), 0 1px 3px rgba(120, 30, 50, .05); }
+@media (max-width: 0px) { :root { --paper: #131113; --card: #1D1A1D; --tint: #231A1D; --slash: #2E2125; --brand: #FF7D95; --on-brand: #2A0711; --mark: #6B2B3B;
+  --soft: 0 10px 30px rgba(0, 0, 0, .35); } }
+body { background: var(--paper); }
+h1, h2, h3, .num-big { font-weight: 800; }
+section { padding: 120px 0; }
+.band-w { background: var(--card); }
+.band-t { background: var(--tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56'%3E%3Cg stroke='%23F59AA5' stroke-opacity='.17' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M12 18l4-9M40 46l4-9'/%3E%3C/g%3E%3C/svg%3E"); }
+.top { max-width: 1152px; margin: 0 auto; padding: 0 24px; }
+.top nav { display: flex; align-items: center; gap: 24px; font-size: 15px; }
+.top nav a:not(.pill) { text-decoration: none; color: var(--fg-2); }
+.pill { background: var(--brand); color: var(--on-brand); border-color: transparent; }
+.btn { background: var(--brand); color: var(--on-brand); border-radius: 16px; }
+.head { max-width: 680px; margin: 0 auto; text-align: center; }
+.kick { display: block; margin-bottom: 14px; font-size: 13px; font-weight: 600; letter-spacing: .08em; color: var(--brand); }
+section h2 { font-size: 44px; line-height: 1.32; letter-spacing: -.035em; text-wrap: balance; }
+section .lead { margin: 18px auto 0; font-size: 18px; }
+mark { color: inherit; background: linear-gradient(var(--mark), var(--mark)) 0 88% / 100% .32em no-repeat; }
+.body { margin-top: 56px; }
+
+/* 첫 화면 */
+.hero { padding: 36px 0 104px; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr); gap: 64px; }
+.hero h1 { font-size: 40px; line-height: 1.32; letter-spacing: -.035em; }
+.hero .sub { margin-top: 18px; font-size: 18px; }
+.price { margin-top: 28px; font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+.hero .get { margin-top: 20px; align-items: stretch; }
+.hero .pick { flex-direction: column; } .hero .os { width: 100%; } .hero .btn { height: 60px; font-size: 18px; box-shadow: 0 8px 22px rgba(209, 26, 75, .22); }
+.after { margin-top: 12px; }
+.gal { position: relative; min-width: 0; }
+.slides { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 28px; box-shadow: var(--soft); }
+.slides::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; aspect-ratio: 1 / 1.16; overflow: hidden; background: var(--card); display: flex; flex-direction: column; }
+.slide .ttl { padding: 40px 24px 34px; text-align: center; background: linear-gradient(120deg, #FF4D6D, #FF9A85); color: #fff; font-size: 44px; font-weight: 800; line-height: 1.22; letter-spacing: -.04em; }
+.slide .ttl small { display: block; margin-bottom: 8px; font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.slide .in { flex: 1; padding: 30px 32px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+.strip b { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 14px; font-weight: 600; color: var(--fg-2); }
+.strip b span { font: 600 22px 'Pretendard'; color: var(--fg-1); }
+.tape { position: relative; height: 62px; border-radius: 10px; overflow: hidden; background: var(--bg-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='62'%3E%3Cg fill='%239A9AA5'%3E%3Crect x='1' y='22' width='3' height='18' rx='1.5'/%3E%3Crect x='7' y='14' width='3' height='34' rx='1.5'/%3E%3Crect x='13' y='25' width='3' height='12' rx='1.5'/%3E%3Crect x='19' y='10' width='3' height='42' rx='1.5'/%3E%3Crect x='25' y='19' width='3' height='24' rx='1.5'/%3E%3Crect x='31' y='16' width='3' height='30' rx='1.5'/%3E%3Crect x='37' y='26' width='3' height='10' rx='1.5'/%3E%3Crect x='43' y='20' width='3' height='22' rx='1.5'/%3E%3C/g%3E%3C/svg%3E") 0 50% repeat-x; }
+.tape i { position: absolute; top: 0; bottom: 0; background: var(--silence); }
+.tape i.r { background: var(--repeat); }
+.tape.short { width: 35%; min-width: 120px; box-shadow: 0 0 0 2px var(--brand); }
+.slide .say { font-size: 16px; line-height: 1.9; color: var(--fg-1); }
+.slide .say s { color: var(--fg-3); text-decoration-color: var(--repeat); text-decoration-thickness: 2px; }
+.crop { flex: 1; position: relative; overflow: hidden; background: var(--bg-0); }
+.crop img { position: absolute; left: 26px; top: 28px; height: calc(100% + 40px); width: auto; max-width: none; border-radius: 14px 0 0 0; box-shadow: var(--shadow); }
+.caps { flex: 1; display: grid; grid-template-rows: repeat(4, 1fr); gap: 10px; padding: 22px; }
+.caps div { display: grid; place-items: center; border-radius: 12px; background: linear-gradient(150deg, #59606E, #23262E); color: #fff; font-size: 23px; font-weight: 800; }
+.caps .o { -webkit-text-stroke: 5px #111; paint-order: stroke fill; }
+.caps .y { color: #FFD84D; }
+.caps .bx span { padding: 4px 14px; border-radius: 6px; background: rgba(8, 8, 10, .7); font-weight: 600; }
+.gal .dots { display: flex; justify-content: center; margin-top: 10px; }
+.gal .dots button { padding: 8px 4px; border: 0; background: none; cursor: pointer; }
+.gal .dots button::before { content: ''; display: block; width: 8px; height: 8px; border-radius: 9px; background: var(--line-2); transition: width .2s; }
+.gal .dots button[aria-current="true"]::before { width: 24px; background: var(--brand); }
+
+/* 카드 셋 */
+.start { gap: 20px; } .start > div { padding: 24px; border: 0; border-radius: 24px; background: var(--card); box-shadow: var(--soft); text-align: center; }
+.start h3 { margin-top: 8px; font-size: 20px; }
+.start .n { display: none; }
+.kinds .ui { min-height: 112px; display: grid; align-content: center; text-align: left; }
+.demo { border-radius: 24px; box-shadow: var(--soft); text-align: left; }
+.demo + .note { margin: 18px auto 0; max-width: 760px; text-align: center; }
+.level { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 44px; text-align: center; color: var(--fg-2); font-size: 16px; }
+.level .bar { display: flex; padding: 5px; border-radius: 16px; background: var(--card); box-shadow: var(--soft); }
+.level .bar span { padding: 9px 26px; border-radius: 12px; font-weight: 600; color: var(--fg-3); }
+.level .bar .on { background: var(--brand); color: var(--on-brand); }
+
+/* 좌우로 번갈아 놓는 줄 */
+.rows { display: grid; gap: 96px; margin-top: 72px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: center; max-width: 1000px; margin: 0 auto; width: 100%; }
+.row2:nth-child(even) > .pane { order: 2; }
+.pane { padding: 34px; border-radius: 28px; background: var(--tint); }
+.pane .ui { background: none; border: 0; padding: 0; min-height: 0; font-size: 16px; }
+.pane .ui-line { padding: 13px 16px; border-radius: 12px; box-shadow: var(--soft); background: var(--card); }
+.pane .ui-line .tc { font-size: 12px; } .pane .ui-line .chip { font-size: 13px; padding: 1px 10px; }
+.pane .ui-frame { height: 210px; border-radius: 16px; } .pane .ui-frame .cp { font-size: 25px; }
+.pane .ui-seg span { padding: 8px 0; font-size: 14px; }
+.pane .ui-clip { padding: 12px 16px; background: var(--card); border-radius: 12px; }
+.pane .ui-tl { background: var(--card); }
+.num-big { font-size: 56px; line-height: 1; letter-spacing: -.04em; color: var(--brand); margin-bottom: 12px; }
+.num-big small { font-size: 26px; margin-left: 2px; }
+.row2 h3 { font-size: 27px; line-height: 1.4; letter-spacing: -.02em; }
+.row2 p { margin-top: 12px; color: var(--fg-2); }
+.go { margin-top: 18px; padding: 0; border: 0; background: none; font: inherit; font-size: 15px; font-weight: 600; color: var(--brand); cursor: pointer; border-bottom: 1px solid currentColor; }
+.stats { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 24px; text-align: center; }
+.stats b { display: block; font-size: 42px; font-weight: 800; line-height: 1.2; letter-spacing: -.035em; white-space: nowrap; }
+.stats b small { font-size: 22px; font-weight: 600; color: var(--fg-3); }
+.stats span { font-size: 15px; color: var(--fg-2); }
+
+/* 프리미어로 */
+.send { display: grid; grid-template-columns: 250px 44px 1fr; gap: 20px; align-items: center; max-width: 960px; margin: 56px auto 0; }
+.send .from { padding: 30px 24px; border-radius: 24px; background: var(--card); box-shadow: var(--soft); text-align: center; font-size: 14px; color: var(--fg-3); }
+.send .from img { width: 60px; border-radius: 15px; }
+.send .from i { display: block; margin: 18px 0 10px; padding: 13px 0; border-radius: 12px; background: var(--btn); color: var(--on-btn); font-style: normal; font-size: 15px; font-weight: 600; }
+.send .ar { font-size: 30px; color: var(--brand); text-align: center; }
+.pr { padding: 22px; border-radius: 24px; background: #1B1B1F; color: #B9B9C3; box-shadow: var(--soft); font-size: 13px; }
+.pr p { margin-bottom: 14px; color: #EDEDF0; font-size: 14px; }
+.pr .tr { display: grid; grid-template-columns: 52px 1fr; align-items: center; margin-top: 7px; }
+.pr .tr > div { display: flex; gap: 3px; height: 34px; }
+.pr .tr i { flex: var(--w); border-radius: 5px; background: var(--c); font-style: normal; color: #fff; font-size: 12px; line-height: 34px; padding: 0 8px; overflow: hidden; white-space: nowrap; }
+.pr .tr em { flex: var(--w); }
+.ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 960px; margin: 32px auto 0; }
+.ways div { padding: 20px 22px; border-radius: 18px; background: var(--paper); font-size: 15px; color: var(--fg-2); }
+.ways b { display: block; margin-bottom: 4px; color: var(--fg-1); }
+
+/* 맞는 분 · 시작 · 질문 */
+.who { max-width: 640px; margin: 48px auto 0; display: grid; gap: 14px; }
+.who div { padding: 20px 24px 20px 62px; position: relative; border-radius: 18px; background: var(--card); box-shadow: var(--soft); }
+.who div::before { content: '✓'; position: absolute; left: 22px; top: 21px; width: 25px; height: 25px; border-radius: 50%; background: var(--brand); color: var(--on-brand); font-size: 14px; font-weight: 800; display: grid; place-items: center; }
+.who b { display: block; } .who span { font-size: 15px; color: var(--fg-2); }
+.who .no { background: none; box-shadow: inset 0 0 0 1px var(--line-2); } .who .no::before { content: '–'; background: var(--fg-4); color: var(--paper); }
+.how { list-style: none; counter-reset: h; max-width: 720px; margin: 52px auto 0; padding: 0; }
+.how li { counter-increment: h; position: relative; padding: 0 0 38px 66px; }
+.how li::before { content: counter(h); position: absolute; left: 0; top: -4px; width: 40px; height: 40px; border-radius: 50%; background: var(--brand); color: var(--on-brand); font-weight: 800; display: grid; place-items: center; }
+.how li:not(:last-child)::after { content: ''; position: absolute; left: 19px; top: 44px; bottom: 12px; width: 2px; background: var(--slash); }
+.how b { font-size: 19px; } .how p { margin-top: 4px; color: var(--fg-2); font-size: 16px; }
+.how .once { margin-left: 8px; padding: 2px 9px; border-radius: 99px; background: var(--tint); color: var(--brand); font-size: 12px; font-weight: 600; vertical-align: 2px; }
+.narrow { max-width: 760px; margin: 48px auto 0; }
+.final { padding: 120px 0; } .final h2 { font-size: 44px; font-weight: 800; }
+.final p { color: var(--fg-2); }
+footer { margin-top: 0; border: 0; padding: 40px 0 64px; text-align: center; }
+
+@media (max-width: 1000px) { .hero { grid-template-columns: 1fr; gap: 32px; } .gal { max-width: 560px; margin: 0 auto; width: 100%; } }
+@media (max-width: 860px) {
+  .row2, .send, .ways { grid-template-columns: 1fr; gap: 28px; } .row2:nth-child(even) > .pane { order: 0; }
+  .send .ar { transform: rotate(90deg); } .ways { gap: 12px; } .rows { gap: 64px; } .stats { grid-template-columns: 1fr 1fr; gap: 32px 16px; }
+}
+@media (max-width: 600px) {
+  section { padding: 80px 0; } section h2, .final h2 { font-size: 29px; } section .lead { font-size: 16px; }
+  .top { padding: 0 16px; } .top nav a:not(.pill) { display: none; }
+  .hero { padding: 12px 0 72px; } .hero h1 { font-size: 28px; } .slide .ttl { font-size: 32px; padding: 28px 16px 24px; } .slide .in { padding: 22px 20px; gap: 18px; }
+  .pane { padding: 20px; } .pane .ui-line { font-size: 14px; } .num-big { font-size: 46px; } .row2 h3 { font-size: 23px; } .stats b { font-size: 32px; } .stats b small { font-size: 17px; }
+  .how li { padding-left: 56px; } .level .bar span { padding: 9px 16px; font-size: 14px; }
+}
+.wrap.hero { padding-left: 24px; padding-right: 24px; }
+.row2 .num-big { margin-top: 0; color: var(--brand); }
+section .lead, .demo + .note { text-wrap: balance; }
+.slide .tape { height: 84px; background-size: 48px 84px; }
+.slide .in { gap: 32px; }
+.stats { grid-template-columns: 1.4fr 1fr 1fr; max-width: 900px; }
+@media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } .stats > :first-child { grid-column: 1 / -1; } }
+@media (max-width: 600px) { .wrap.hero { padding-left: 16px; padding-right: 16px; } .slide .tape { height: 58px; background-size: 48px 58px; } .slide .in { gap: 18px; } }
+mark, .nb { white-space: nowrap; }
+@media (max-width: 860px) { .send, .row2, .ways { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .slide .in { justify-content: flex-start; padding: 18px 20px; gap: 12px; } .slide .tape { height: 48px; background-size: 48px 48px; } .slide .say { font-size: 14px; line-height: 1.7; } .slide .ttl { padding: 22px 16px 20px; } .pr { padding: 16px; } .pr .tr { grid-template-columns: 44px minmax(0, 1fr); } .pr .tr i { min-width: 0; padding: 0 5px; font-size: 11px; } }
+/* 무채색: 산호색은 로고에만, 따라 한 티가 나는 장식은 뺀다 */
+:root { --paper: #F7F7F8; --card: #FFFFFF; --tint: #EFEFF2; --slash: #E2E2E6; --brand: #17171A; --on-brand: #FFFFFF; --soft: 0 8px 24px rgba(16,16,24,.07), 0 1px 3px rgba(16,16,24,.05); }
+@media (max-width: 0px) { :root { --paper: #0F0F11; --card: #19191C; --tint: #212125; --slash: #2C2C32; --brand: #EDEDF0; --on-brand: #111113; --soft: 0 8px 24px rgba(0,0,0,.35); } }
+.band-t { background: var(--tint); }
+.kick, .price { display: none; }
+mark { background: none; }
+.hero .btn { box-shadow: none; }
+.hero .get { margin-top: 32px; }
+.slide .ttl { background: var(--bg-3); color: var(--fg-1); }
+.wrap.hero { display: block; text-align: center; padding-top: 64px; padding-bottom: 96px; }
+.hero h1 { margin: 0; font-size: 46px; }
+.hero .sub { margin: 18px auto 0; }
+.hero .get { align-items: center; margin-top: 30px; } .hero .pick { flex-direction: row; justify-content: center; } .hero .os { width: auto; }
+.hero .meta { margin-top: 12px; }
+.hero .shot-app { margin-top: 56px; box-shadow: var(--soft); border-radius: 20px; }
+.how { max-width: 760px; display: grid; gap: 16px; }
+.how li { padding: 26px 28px 28px 88px; border-radius: 24px; background: var(--card); box-shadow: var(--soft); }
+.how li::before { left: 28px; top: 26px; background: var(--tint); color: var(--fg-1); }
+.how li:not(:last-child)::after { display: none; }
+.how h3 { font-size: 19px; line-height: 1.6; }
+.how .once { background: var(--tint); color: var(--fg-2); margin-left: 10px; }
+.how .pic, .how .box { margin-top: 16px; }
+.how .box { padding: 16px; border-radius: 16px; background: var(--tint); } .how .box .ui { background: none; border: 0; padding: 0; min-height: 0; }
+.cond { max-width: 640px; margin: 28px auto 0; text-align: center; font-size: 15px; color: var(--fg-3); text-wrap: balance; }
+.narrow + .narrow { margin-top: 40px; }
+.final { background: var(--tint); }
+@media (max-width: 600px) { .wrap.hero { padding-top: 32px; padding-bottom: 64px; } .hero h1 { font-size: 28px; } .hero .pick { flex-direction: column; } .hero .os { width: 100%; } .hero .shot-app { margin-top: 36px; border-radius: 12px; } .how li { padding: 72px 20px 22px; } .how li::before { left: 20px; top: 20px; } }
+/* 유리: 비칠 색이 있어야 보이므로 바탕에 옅은 번짐을 깐다 */
+:root { --glass: rgba(255,255,255,.55); --edge: rgba(255,255,255,.8); --glow1: #D9E2FF; --glow2: #E8DEFF; --glow3: #D8EEF8; --lift: 0 14px 36px -18px rgba(50,60,130,.35), inset 0 1px 0 rgba(255,255,255,.8); }
+@media (max-width: 0px) { :root { --glass: rgba(255,255,255,.06); --edge: rgba(255,255,255,.12); --glow1: #1B2142; --glow2: #251C3D; --glow3: #122833; --lift: 0 14px 36px -18px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.08); } }
+body { background: radial-gradient(60% 420px at 0% 120px, var(--glow1), transparent 70%), radial-gradient(55% 460px at 100% 620px, var(--glow2), transparent 70%), radial-gradient(65% 420px at 15% 1150px, var(--glow3), transparent 70%), var(--paper); background-size: 100% 1500px; }
+.band-w, .band-t, .final { background: transparent; }
+.how li, .demo, .send .from, .pane, .narrow, .shot-app, .top .pill ~ x { background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--lift); -webkit-backdrop-filter: blur(18px) saturate(1.3); backdrop-filter: blur(18px) saturate(1.3); }
+.top { position: sticky; top: 0; z-index: 30; background: var(--glass); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); }
+.shot-app { padding: 10px; }
+.shot-app img { border-radius: 12px; display: block; }
+.narrow { border-radius: 22px; padding: 6px 28px; }
+.demo { overflow: hidden; }
+.how li::before, .how .once, .how .box { background: var(--glass); border: 1px solid var(--edge); }
+@media (max-width: 600px) { .narrow { padding: 4px 16px; } .shot-app { padding: 5px; } }
+/* 밝은 색: 파랑·보라·민트를 옅게, 단추와 번호에만 조금 진하게 */
+:root { --glow1: #CFDCFF; --glow2: #E4D6FF; --glow3: #CDEFEA; --grad: linear-gradient(120deg, #4F6BEB, #7A5AE0); --brand: #5A63E6; --on-brand: #FFFFFF; --mark: #D9DDFF; }
+@media (max-width: 0px) { :root { --glow1: #1C2650; --glow2: #2B1F4A; --glow3: #10303A; --grad: linear-gradient(120deg, #8FA6FF, #B79BFF); --brand: #9AA8FF; --on-brand: #10111F; } }
+.btn, .top .pill, .send .from i { background: var(--grad); color: var(--on-brand); border-color: transparent; }
+.how li::before { background: var(--grad); color: var(--on-brand); border: 0; }
+.how li:nth-child(n+3) .once, .how .once { color: var(--brand); }
+.head h2::after, .final h2::after { content: ""; display: block; width: 40px; height: 4px; margin: 16px auto 0; border-radius: 4px; background: var(--grad); }
+.hero h1 .nb { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rows .row2:nth-child(1) .pane { background: linear-gradient(135deg, var(--glow1), var(--glass)); }
+.rows .row2:nth-child(2) .pane { background: linear-gradient(135deg, var(--glow2), var(--glass)); }
+.rows .row2:nth-child(3) .pane { background: linear-gradient(135deg, var(--glow3), var(--glass)); }
+/* 번짐이 타일 안에서 끝나야 이음매가 안 보인다 */
+body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transparent 70%), radial-gradient(55% 480px at 100% 760px, var(--glow2), transparent 70%), radial-gradient(65% 480px at 15% 1150px, var(--glow3), transparent 70%), var(--paper); background-size: 100% 1500px; }
+.top { top: 10px; margin-top: 10px; border-radius: 999px; border: 1px solid var(--edge); box-shadow: var(--lift); }
+@media (max-width: 1180px) { .top { margin-left: 10px; margin-right: 10px; } }
+.how { max-width: none; }
+.narrow { max-width: none; }
+/* 체험판: 실제 앱의 배치(막대 · 자막 · 영상 · 타임라인) */
+.howto { list-style: none; margin: 32px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.howto li { display: flex; align-items: center; gap: 8px; padding: 10px 18px 10px 10px; border-radius: 999px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--lift); font-size: 15px; font-weight: 700; }
+.howto span { font-weight: 500; color: var(--fg-3); }
+.howto b, .play::after, .player .sg::after, [data-cutsum]::before { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: var(--grad); color: var(--on-brand); font: 700 13px/1 'Pretendard', sans-serif; }
+.play, .player .sg { position: relative; overflow: visible; }
+.play::after, .player .sg::after { position: absolute; top: -8px; right: -10px; content: "1"; }
+.player .sg::after { content: "2"; }
+[data-cutsum]::before { content: "3"; display: inline-grid; margin-right: 8px; }
+.demo { grid-template-columns: minmax(0,1.25fr) minmax(0,1fr); grid-template-rows: auto auto auto auto; column-gap: 8px; padding: 8px; background: var(--app); border-radius: 18px; }
+:root { --app: #EEEEF1; --win: #FFFFFF; } @media (max-width: 0px) { :root { --app: #0F0F11; --win: #19191C; } }
+.demo::before { content: "띵컷    sample.mp4"; white-space: pre; grid-column: 1 / -1; grid-row: 1; padding: 6px 8px 14px 36px; font-weight: 700; font-size: 14px; background: url(favicon.png) 6px 6px / 20px no-repeat; }
+.demo-left { display: contents; }
+.demo-right { grid-column: 1; grid-row: 2 / 4; background: var(--win); border-radius: 12px; overflow: hidden; min-height: 520px; }
+.demo .stage { grid-column: 2; grid-row: 2; border-radius: 12px 12px 0 0; overflow: hidden; background: var(--win); }
+.demo .player { grid-column: 2; grid-row: 3; align-content: center; background: var(--win); border: 0; border-radius: 0 0 12px 12px; padding: 18px; }
+.demo .lanes2 { grid-column: 1 / -1; grid-row: 4; margin-top: 8px; background: var(--win); border-radius: 12px; display: grid; grid-template-columns: 92px minmax(0,1fr); gap: 10px 14px; align-items: center; padding: 16px 18px; }
+.demo .lanes2 .lrow { display: flex; flex-direction: column; align-items: flex-start; margin: 0; }
+.demo .lanes2 .lane { margin: 0; }
+.demo .cmp-sum { grid-column: 2; margin: 0; }
+@media (max-width: 860px) { .demo { grid-template-columns: minmax(0,1fr); grid-template-rows: none; } .demo::before, .demo .stage, .demo .player, .demo .lanes2, .demo-right { grid-column: 1; grid-row: auto; } .demo .stage { order: 1; } .demo .player { order: 2; } .demo .lanes2 { order: 3; grid-template-columns: 60px minmax(0,1fr); margin-bottom: 8px; } .demo-right { order: 4; } .demo::before { order: 0; } .demo .cmp-sum { grid-column: 1 / -1; } .howto { flex-direction: column; align-items: stretch; } }
+.narrow details, .narrow details *, .narrow dd, .narrow p { max-width: none; }
+@media (max-width: 860px) { .howto { flex-wrap: nowrap; max-width: none; } }
+.narrow details .shot { max-width: 520px; } .narrow details .shot img { width: 100%; height: auto; }
 </style>
+<style>
+:root { color-scheme: light; }
+@font-face { font-family: 'Cap'; src: url(fonts/caption-paperlogy.woff2) format('woff2'); font-weight: 800; font-display: swap; }
+.rows .ui-frame { background: linear-gradient(160deg, #8FB6FF 0%, #B9A6F5 55%, #F6C9B8 100%); }
+.rows .ui-frame .cp { font-family: 'Cap', 'Pretendard', sans-serif; font-weight: 800; font-size: 26px; color: #fff; -webkit-text-stroke: 0; text-shadow: 0 2px 0 rgba(30,25,70,.55), 0 4px 18px rgba(30,25,70,.45); }
+@media (max-width: 600px) { .rows .ui-frame .cp { font-size: 19px; } }
+</style>
+<style>
+.rows .ui-frame { background: linear-gradient(160deg, #4A4C55, #23242B); }
+</style>
+<style>.rows .ui-frame .cp-img { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: 92%; height: auto; }</style>
 </head>
 <body>
-<div class="wrap">
-  <nav class="top">
-    <a class="brand" href="#"><img src="favicon.png" alt="">띵컷</a>
-    <a class="pill" href="#get">무료로 받기</a>
-  </nav>
+<div class="top">
+  <a class="brand" href="#"><img src="favicon.png" alt="">띵컷</a>
+  <nav><a href="#listen">들어 보기</a><a href="#h-start">시작하기</a><a href="#install">자주 묻는 것</a><a class="pill" href="#get">무료로 받기</a></nav>
+</div>
 
-  <header class="hero">
-    <div>
-      <h1>말 없는 구간과 다시 한 말,<br>알아서 잘라 두는 <span style="white-space:nowrap">컷편집 프로그램</span></h1>
-      <p class="sub">촬영 원본을 넣으면 컷과 자막이 먼저 만들어져 있어요.<br>확인하고 프리미어로 가져가면 돼요.</p>
-      <div class="get">
+<header class="wrap hero">
+  <h1>말 없는 구간과 다시 한 말,<br>알아서 잘라 두는 <span class="nb">컷편집 프로그램</span></h1>
+  <p class="sub">촬영 원본을 넣으면 컷과 자막이 먼저 만들어져 있어요.</p>
+  <div class="get">
         <div class="pick">
           <div class="os-wrap" data-pick>
             <button type="button" class="os" aria-haspopup="listbox" aria-expanded="false" aria-label="내 컴퓨터 고르기"><span data-label>Windows 10 · 11</span></button>
@@ -531,157 +770,61 @@ button.x:hover { box-shadow: none; color: var(--fg-1); }
         <a class="other" data-chip href="#mac-chip" hidden>내 Mac 이 M칩인지 확인하기</a>
         <div class="phone"><p>띵컷은 PC 프로그램이에요. 이 주소를 PC 로 보내 거기서 받으세요.</p><button type="button" class="btn" data-send>PC 로 주소 보내기</button></div>
       </div>
-      <p class="meta">무료 · 가입 없음 · Windows · Mac<span data-ver></span></p>
-      <div class="proof"><span class="from">23분</span><span class="arr" aria-hidden="true">→</span><span class="to num">8분 39초</span><span class="what">개발기 촬영 원본 그대로 넣었을 때</span></div>
-      <a class="more" href="#listen">직접 들어 보기 ↓</a>
-    </div>
-    <div class="shot-app">
-      <picture><source srcset="img/app-light.png" media="(prefers-color-scheme: light)"><img src="img/app-dark.png" alt="띵컷 편집 화면 — 가운데 자막 줄, 아래 타임라인에 잘릴 구간이 색으로 표시돼 있다" width="1440" height="900"></picture>
-    </div>
-  </header>
+  <p class="meta">무료 · 가입 없음 · Windows · Mac<span data-ver></span></p>
+  <p class="after" data-after hidden>받는 중이에요. 처음 켤 때 경고 창이 한 번 떠요 — <a href="#install">넘기는 법 보기</a></p>
+  <div class="shot-app"><img src="img/app-light.png" alt="띵컷 편집 화면 — 가운데 자막 줄, 아래 타임라인에 잘릴 구간이 색으로 표시돼 있다" width="1440" height="900"></div>
+</header>
 
-  <section id="listen" aria-labelledby="h-listen" style="padding-top:0">
-    <h2 id="h-listen">1분 15초 원본을 넣어 본 결과</h2>
-    <p class="lead">말이 멈춘 곳과 다시 한 말이 잘려 있어요. [편집 후 · 원본]을 바꿔 들어 보세요. <span class="only-wide">오른쪽에서 고친 것은 왼쪽 영상에</span><span class="only-narrow">아래에서 고친 것은 위 영상에</span> 바로 나와요.</p>
+<section class="band-w" id="listen"><div class="wrap">
+  <div class="head"><h2>23분 원본이 8분 39초가 됐어요</h2><p class="lead">그중 1분 15초를 넣어 둔 띵컷이 바로 열려요. 설치하지 않아도 돼요.</p></div>
+  <button type="button" class="peek" data-pop aria-label="띵컷 열어 보기"><img src="img/demo-light.png" alt="띵컷 타임라인 — 잘릴 구간이 색으로 덮여 있다"></button>
+  <p class="big"><button type="button" class="btn" data-pop>⤢ 띵컷 열어 보기</button><span>PC에서 열 수 있어요</span></p>
 
-    <div class="demo body" id="demo">
-      <div class="demo-left">
-        <div class="stage" data-stage>
-          <div class="vbox">
-            <video data-media playsinline preload="auto" data-src="media/sample.mp4" aria-label="샘플 영상 — 띵컷 개발기 촬영 원본 1분 15초"></video>
-            <div class="cap-box" data-capbox-main><span class="cap" data-cap-main></span></div>
-            <button type="button" class="stage-play" data-stage-play><i><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.6 8z"/></svg></i>눌러서 잘린 결과를 들어 보세요</button>
-          </div>
-        </div>
-        <div class="player">
-          <button type="button" class="play" data-play aria-label="재생"><svg viewBox="0 0 16 16" aria-hidden="true"><path data-icon d="M5 3.2v9.6L12.6 8z"/></svg></button>
-          <div class="sg" role="group" aria-label="무엇을 들을까요" data-mode><button type="button" aria-pressed="true" data-m="edit">편집 후</button><button type="button" aria-pressed="false" data-m="raw">원본</button></div>
-          <span class="mono num ptime" data-time>0:00 / 1:15</span>
-        </div>
-        <div class="lanes2">
-          <div class="lrow"><span>원본</span><b class="num">1:15</b></div>
-          <div class="lane" data-lane="before"></div>
-          <div class="lrow"><span>편집 후</span><b class="num" data-len>0:26</b></div>
-          <div class="lane" data-lane="after"></div>
-          <div class="cmp-sum">
-            <span><span class="dot" style="background:var(--silence)"></span>무음</span>
-            <span><span class="dot" style="background:var(--repeat)"></span>반복</span>
-            <span data-saved>7곳에서 49초를 덜어 냈어요</span>
-          </div>
-        </div>
-      </div>
-      <div class="demo-right">
-        <div class="rcol">
-          <div class="tabs" role="tablist" aria-label="체험판">
-            <button type="button" role="tab" aria-selected="true" data-tab="sub">자막 고치기</button>
-            <button type="button" role="tab" aria-selected="false" tabindex="-1" data-tab="style">자막 모양</button>
-          </div>
-          <div class="panel" role="tabpanel" aria-label="자막 고치기" data-panel="sub">
-            <div class="m-tools">
-              <button type="button" class="tg" aria-pressed="true" data-sfx-on><i></i>효과음</button>
-              <button type="button" class="sb" data-sfx-all>제안 5개 받기</button>
-            </div>
-            <p class="cutsum" data-cutsum></p>
-            <div class="sl-rows" data-cues></div>
-          </div>
-          <div class="panel" role="tabpanel" aria-label="자막 모양" data-panel="style" hidden>
-            <p class="ptip">고르면 왼쪽 영상의 자막이 바로 바뀌어요.</p>
-            <div class="st-form">
-              <div class="st-row"><span class="st-l">템플릿</span><div class="sg" role="group" aria-label="자막 템플릿" data-tpl><button type="button" aria-pressed="true" data-t="outline">기본</button><button type="button" aria-pressed="false" data-t="box">띠</button></div><span></span></div>
-              <label class="st-row"><span class="st-l">글자 크기</span><input type="range" min="36" max="90" step="2" value="50" data-size><span class="num st-v" data-size-v>50px</span></label>
-              <div class="st-row"><span class="st-l">글자색</span><div class="swatch" role="group" aria-label="글자색" data-color><button type="button" aria-pressed="true" aria-label="흰색" data-c="#ffffff" style="--c:#ffffff"></button><button type="button" aria-pressed="false" aria-label="노랑" data-c="#ffd84d" style="--c:#ffd84d"></button></div><span></span></div>
-              <label class="st-row"><span class="st-l">위치 · 아래에서</span><input type="range" min="0" max="85" value="14" data-pos><span class="num st-v" data-pos-v>14%</span></label>
-            </div>
-            <p class="ptip" data-tpl-note></p>
-            <p class="ptip" style="padding-top:0">글꼴도 고를 수 있고, 줄마다 트랙(1 · 2 · 3)을 나눠 모양을 섞어요. 내 프리미어 자막 템플릿(.mogrt)도 불러와요.</p>
-          </div>
-        </div>
-      </div>
+</div></section>
+
+<section class="band-t"><div class="wrap">
+  <div class="head"><h2 id="h-start">받은 다음 시작하기</h2></div>
+  <ol class="how">
+    <li><h3>설치 파일 열기<span class="once">처음 한 번</span></h3><p>경고 창이 뜰 수 있어요. <a href="#install">넘기는 법</a>을 보고 따라 하세요.</p></li>
+    <li><h3>자막 도구 받기<span class="once">처음 한 번</span></h3><p>띵컷을 켜면 뒤에서 저절로 받아요(약 2GB, NVIDIA 그래픽카드가 있으면 1.3GB 더). 그동안 [샘플로 둘러보기]를 해 보세요.</p></li>
+    <li><h3>영상 끌어다 놓기<span class="once">영상마다</span></h3><p>자막과 컷이 만들어져요. 처음엔 1~2분짜리로 해 보세요.</p><div class="pic" aria-hidden="true"><div class="pic-drop"><div><b>영상을 끌어다 놓기</b>여러 개면 이어붙여요</div></div></div></li>
+    <li><h3>들어 보고 살리기<span class="once">영상마다</span></h3><p><kbd>Space</kbd>로 재생하면 잘린 대로 들려요. 취소선 말을 누르면 다시 살아나요.</p><div class="box"><div class="ui"><div class="ui-line"><span class="tc">00;00;12;04</span><span><button class="x f" type="button">어</button> 그러니까 <button class="x r" type="button">제가 제가</button> 제가 말씀드리면</span></div><div class="ui-line"><span class="tc">00;00;15;20</span><span>오늘은 <span class="x off">그</span> 약을 바꿨거든요</span></div><div class="ui-tl"><i style="--c:var(--silence);left:6%;width:12%"></i><i style="--c:var(--filler);left:30%;width:3%"></i><i style="--c:var(--repeat);left:44%;width:8%"></i><i style="--c:var(--silence);left:70%;width:16%"></i></div></div></div></li>
+    <li><h3>내보내기<span class="once">영상마다</span></h3><p>프리미어로 보내거나, 컷 · 자막 파일이나 MP4 영상으로 저장해요.</p></li>
+  </ol>
+</div></section>
+
+<section class="band-w"><div class="wrap">
+  <div class="head"><h2>자막과 효과음도 같은 화면에서</h2></div>
+  <div class="rows">
+    <div class="row2"><div class="pane"><div class="ui"><div class="ui-line"><span class="tc">00;00;31;02</span><span class="g">하루 동안 약을 먹었으니까</span></div><div class="ui-line on"><span class="tc">00;00;33;15</span><span class="g">다음날은 괜찮겠지?<span style="border-left:1.5px solid var(--fg-1);margin-left:1px"></span></span></div><div class="ui-line"><span class="tc">00;00;36;09</span><span class="g">그런데 아니었어요</span></div></div></div><div><h3>자막은 글처럼 고쳐요</h3><p>틀린 글자를 고치고, 필요 없는 줄을 지우면 영상도 같이 잘려요. 같은 오타는 찾아 바꾸기로 한 번에 고쳐요.</p></div></div>
+    <div class="row2"><div class="pane"><div class="ui"><div class="ui-line"><span class="tc">00;00;48;11</span><span class="g">이게 진짜 된다고?</span><span class="chip">♪ 팝 기본</span></div><div class="ui-line"><span class="tc">00;00;51;06</span><span class="g">됩니다!</span><span class="chip got">♪ 띠링</span></div><div class="ui-line"><span class="tc">00;00;54;22</span><span class="g">한번 볼까요</span></div></div></div><div><h3>효과음 28개가 들어 있어요</h3><p>자막마다 어울리는 소리를 제안해요. 프리미어로 보내면 소리 트랙에 들어가 있어요.</p></div></div>
+    <div class="row2"><div class="pane"><div class="ui"><div class="ui-frame"><img class="cp-img" src="img/caption-sample.png" alt="안녕하세요 저는 띵컷이에요" width="259" height="28"></div><div class="ui-seg"><span class="on">기본</span><span>띠</span><span>글꼴 ▾</span><span>위치</span></div></div></div><div><h3>자막 모양은 보면서 골라요</h3><p>글꼴 · 크기 · 위치를 고르면 영상 위에서 바로 보여요. 내 프리미어 자막 템플릿(.mogrt)도 불러와요.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band-t"><div class="wrap">
+  <div class="head"><h2>프리미어로 바로 보내요</h2><p class="lead">프리미어를 켜 두고 누르면 새 시퀀스가 자막까지 올라간 채 열려요. 작업하던 시퀀스는 그대로예요.</p></div>
+  <div class="send">
+    <div class="from"><img src="icon.png" alt=""><i>프리미어로 보내기</i>띵컷 내보내기 탭</div>
+    <div class="ar" aria-hidden="true">→</div>
+    <div class="pr" aria-hidden="true"><p>프리미어 새 시퀀스</p>
+      <div class="tr">자막<div><i style="--w:3;--c:#B5702B">그래서 제가 영상을</i><i style="--w:3;--c:#B5702B">한 이틀은 붙잡고</i><i style="--w:2;--c:#B5702B">최소 100분이죠</i></div></div>
+      <div class="tr">영상<div><i style="--w:3;--c:#5B4BC4">촬영본</i><i style="--w:3;--c:#5B4BC4"></i><i style="--w:2;--c:#5B4BC4"></i></div></div>
+      <div class="tr">소리<div><i style="--w:3;--c:#2F7D5B"></i><i style="--w:3;--c:#2F7D5B"></i><i style="--w:2;--c:#2F7D5B"></i></div></div>
     </div>
-    <p class="note">소리는 띵컷 개발기 원본 촬영본 1분 15초를 그대로 썼고(얼굴 대신 그림을 깔았어요), 컷은 이 소리를 띵컷에 넣어 나온 그대로예요. 23분 원본 전체는 8분 39초가 됐어요.</p>
+  </div>
+  <p class="cond">단추로 보내기는 Windows + 프리미어 2025부터예요. 처음 한 번 [프리미어 연결하기]를 눌러 주세요. Mac이나 이전 버전은 파일(XML · SRT)로, 프리미어가 없으면 MP4로 저장해요.</p>
+</div></section>
 
-    <div class="cta" id="get">
-      <div>
-        <h3>내 영상으로 해 보기</h3>
-        <p>무료 · 가입 없음 · Windows · Mac</p>
-      </div>
-      <div class="get">
-        <div class="pick">
-          <div class="os-wrap" data-pick>
-            <button type="button" class="os" aria-haspopup="listbox" aria-expanded="false" aria-label="내 컴퓨터 고르기"><span data-label>Windows 10 · 11</span></button>
-            <ul class="os-list" role="listbox" aria-label="내 컴퓨터" tabindex="-1" hidden>
-              <li role="option" data-file="DDingCut-Setup.exe" aria-selected="true">Windows <span>10 · 11</span></li>
-              <li role="option" data-file="DDingCut-mac-arm64.dmg" aria-selected="false">Mac <span>M칩 (M1 이후)</span></li>
-              <li role="option" data-file="DDingCut-mac-x64.dmg" aria-selected="false">Mac <span>Intel</span></li>
-            </ul>
-          </div>
-          <a class="btn" data-dl href="https://github.com/myoungji-kim/ddingcut/releases/latest">무료로 받기</a>
-        </div>
-        <a class="other" data-chip href="#mac-chip" hidden>내 Mac 이 M칩인지 확인하기</a>
-        <div class="phone"><p>띵컷은 PC 프로그램이에요. 이 주소를 PC 로 보내 거기서 받으세요.</p><button type="button" class="btn" data-send>PC 로 주소 보내기</button></div>
-      </div>
-      <p class="after" data-after hidden>받는 중이에요. 처음 켤 때 경고 창이 한 번 떠요 — <a href="#install">넘기는 법 보기</a></p>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-start">
-    <h2 id="h-start">쓰는 순서</h2>
-    <p class="lead">설정은 건드리지 않아도 돼요. 처음엔 1~2분짜리 영상으로 해 보세요.</p>
-    <div class="start body">
-      <div><div class="pic" aria-hidden="true"><div class="pic-drop"><div><b>영상을 끌어다 놓기</b>여러 개면 이어붙여요</div></div></div><span class="n">1</span><h3>영상 넣기</h3><p>자막과 컷이 저절로 만들어져요.</p></div>
-      <div><div class="pic" aria-hidden="true"><div class="pic-wave"><i style="height:30%"></i><i style="height:70%"></i><i style="height:55%"></i><i class="cut" style="height:100%"></i><i class="cut" style="height:100%"></i><i style="height:80%"></i><i style="height:40%"></i><i style="height:65%"></i><i class="cut" style="height:100%"></i><i style="height:50%"></i><i style="height:75%"></i><i style="height:35%"></i><i style="height:60%"></i></div><span class="pic-play">컷을 건너뛰며 재생</span></div><span class="n">2</span><h3>들어 보기</h3><p><kbd>Space</kbd> 로 재생하면 잘린 대로 들려요.</p></div>
-      <div><div class="pic" aria-hidden="true"><div class="pic-files"><div class="pic-file">XML<small>컷</small></div><div class="pic-file">SRT<small>자막</small></div><div class="pic-file">MP4<small>바로 올릴 때</small></div></div></div><span class="n">3</span><h3>내보내기</h3><p><b>프리미어로 내보내기</b> 한 번이면 XML · 자막이 함께 저장돼요.</p></div>
-    </div>
-    <div class="handoff">프리미어에서 <b>파일 → 가져오기</b><span class="arr">→</span>컷이 적용된 시퀀스, 자막은 캡션 트랙으로<span class="arr">·</span>프리미어가 없으면 <b>영상으로 내보내기</b>로 MP4 한 편</div>
-  </section>
-
-  <section aria-labelledby="h-can">
-    <h2 id="h-can">자른 다음에 할 수 있는 것</h2>
-    <p class="lead">잘린 곳은 들어 보고 되살릴 수 있어요. 자막 · 효과음 · 자막 모양도 같은 화면에서 정해요.</p>
-    <div class="can body">
-      <div><div class="ui"><div class="ui-line"><span class="tc">00;00;12;04</span><span><button class="x f" type="button">어</button> 그러니까 <button class="x r" type="button">제가 제가</button> 제가 말씀드리면</span></div><div class="ui-line"><span class="tc">00;00;15;20</span><span>오늘은 <span class="x off">그</span> 약을 바꿨거든요</span></div><div class="ui-tl"><i style="--c:var(--silence);left:6%;width:12%"></i><i style="--c:var(--filler);left:30%;width:3%"></i><i style="--c:var(--repeat);left:44%;width:8%"></i><i style="--c:var(--silence);left:70%;width:16%"></i></div></div><h3>잘린 말 되살리기</h3><p>취소선 말을 누르면 살아나요. 전체는 [덜 · 보통 · 더 자르기] 한 번으로.</p><button type="button" class="go" data-try="sub">위 체험판에서 해 보기 ↑</button></div>
-      <div><div class="ui"><div class="ui-line"><span class="tc">00;00;31;02</span><span class="g">하루 동안 약을 먹었으니까</span></div><div class="ui-line on"><span class="tc">00;00;33;15</span><span class="g">다음날은 괜찮겠지?<span style="border-left:1.5px solid var(--fg-1);margin-left:1px"></span></span></div><div class="ui-line"><span class="tc">00;00;36;09</span><span class="g">그런데 아니었어요</span></div></div><h3>자막은 글처럼 고치기</h3><p>듣는 줄을 따라 커서가 내려가요. 같은 오타는 찾아 바꾸기로 한 번에.</p><button type="button" class="go" data-try="sub">위 체험판에서 해 보기 ↑</button></div>
-      <div><div class="ui"><div class="ui-line"><span class="tc">00;00;48;11</span><span class="g">이게 진짜 된다고?</span><span class="chip">♪ 뽁</span></div><div class="ui-line"><span class="tc">00;00;51;06</span><span class="g">됩니다!</span><span class="chip got">♪ 띠링</span></div><div class="ui-line"><span class="tc">00;00;54;22</span><span class="g">한번 볼까요</span></div></div><h3>효과음 붙이기</h3><p>자막마다 어울리는 소리를 제안해요. 받으면 프리미어 소리 트랙에 함께 들어가요.</p><button type="button" class="go" data-try="sub">위 체험판에서 해 보기 ↑</button></div>
-      <div><div class="ui"><div class="ui-frame"><div class="cp" style="bottom:14px">오늘은 이걸 만들어 볼게요</div></div><div class="ui-seg"><span class="on">기본</span><span>띠</span><span>글꼴 ▾</span><span>위치</span></div></div><h3>자막 모양</h3><p>글꼴 · 크기 · 위치를 고르면 영상 위에서 바로 보여요. 내 프리미어 템플릿도 불러와요.</p><button type="button" class="go" data-try="style">위 체험판에서 해 보기 ↑</button></div>
-      <div><div class="ui"><div class="ui-clip"><b class="no">1</b><span>인트로.mp4<small>0:20 → 0:11 · 컷 3 · 자막</small></span></div><div class="ui-clip"><b class="no">2</b><span>본편.mp4<small>8:42 → 6:05 · 컷 41 · 자막</small></span></div><div class="ui-clip"><b class="no">3</b><span>마무리.mp4<small>1:10 → 0:52 · 컷 5 · 자막</small></span></div></div><h3>여러 영상 이어붙이기</h3><p>여러 파일을 놓으면 차례로 이어 한 시퀀스로. 클립끼리 소리 크기도 맞춰요.</p></div>
-      <div><div class="ui"><div class="ui-line"><span class="tc">00;02;10;00</span><span class="g">설치는 그냥 다음, 다음, 다음…</span></div><div class="ui-tl" style="height:40px"><i style="--c:var(--silence);left:4%;width:10%"></i><i class="spd" style="left:34%;width:38%;bottom:auto;height:13px;font-size:9px">150%</i><i style="--c:var(--silence);left:80%;width:8%"></i></div></div><h3>늘어지는 구간만 빠르게</h3><p>잡은 구간만 50~200%로 바꿔요. 목소리 높낮이는 그대로예요.</p></div>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-fit">
-    <h2 id="h-fit">이런 분께 맞아요</h2>
-    <div class="fit body">
-      <div>
-        <h3>잘 맞아요</h3>
-        <ul class="ticks" style="margin-top:8px">
-          <li>프리미어 프로로 편집하거나, 컷 · 자막만 입힌 영상 한 편이면 돼요</li>
-          <li>혼자 말하는 영상 — 브이로그, 리뷰, 강의</li>
-          <li>컷편집에 하루가 다 가요</li>
-        </ul>
-      </div>
-      <div>
-        <h3>덜 맞아요</h3>
-        <ul class="ticks" style="margin-top:8px">
-          <li>말이 거의 없는 영상</li>
-          <li>여럿이 겹쳐 말하는 영상 — 자막이 자주 틀려요</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section aria-labelledby="h-local">
-    <h2 id="h-local">내 컴퓨터 안에서 돌아요</h2>
-    <dl class="facts body">
+<section class="band-w" id="install"><div class="wrap">
+  <div class="head"><h2>받기 전에</h2></div>
+  <div class="narrow"><dl class="facts">
       <dt>영상은 그대로</dt><dd>영상과 소리는 밖으로 나가지 않아요. 자막도 이 컴퓨터에서 만들어요. 가입도 없어요. 새 버전이 나왔는지만 하루에 한 번 GitHub 에 물어봐요(영상 · 소리 · 자막은 보내지 않아요).</dd>
       <dt>처음 켜면</dt><dd>자막 만드는 도구를 뒤에서 받아요(약 2GB, NVIDIA 그래픽카드가 있으면 1.3GB 더). 그동안 [샘플로 둘러보기]나 컷 편집부터 해 보세요. 한 번 받으면 인터넷 없이 써요(새 버전 확인만 빼고).</dd>
       <dt>필요한 것</dt><dd>Windows 10 · 11(64비트) 또는 macOS 12 이상. 빈 공간 5GB. 프리미어 프로는 있으면 좋고, 없어도 영상 파일(MP4)로 받을 수 있어요.</dd>
       <dt>자막 정확도</dt><dd>고유명사 · 신조어, 큰 배경음악에서는 틀리거나 빠뜨려요. 틀린 곳은 자막 고치기 화면에서 글처럼 고치면 돼요.</dd>
-    </dl>
-  </section>
-
-  <section aria-labelledby="h-faq" id="install">
-    <h2 id="h-faq">자주 묻는 것</h2>
-    <div class="body">
+    </dl></div>
+  <div class="narrow">
       <details data-os="win">
         <summary>Windows 에서 “PC 보호” 창이 떠요</summary>
         <div>
@@ -721,28 +864,30 @@ button.x:hover { box-shadow: none; color: var(--fg-1); }
         <div><p>돼요. [영상으로 내보내기]를 누르면 컷 · 자막 · 효과음을 입힌 MP4 한 편이 나와요(띵컷 프로그램에서만). 자막은 SRT 파일로도 따로 저장할 수 있어서 다른 편집기에서도 쓸 수 있어요.</p></div>
       </details>
     </div>
-  </section>
+</div></section>
 
-  <div class="final">
-    <h2>Windows · Mac, 무료예요</h2>
-    <p>안 되거나 이상하면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSd2314k81K50JMC6Rwv-b1DKJPaS_r3S4v5OIFmmxuEBM4D0g/viewform" target="_blank" rel="noopener">의견 보내기</a>로 알려 주세요(계정 없이 돼요). GitHub 계정이 있다면 <a href="https://github.com/myoungji-kim/ddingcut/issues/new?template=bug.yml">문제 신고</a>도 돼요. 고쳐서 새 판으로 내요.</p>
-    <div class="get">
-      <div class="pick">
-        <div class="os-wrap" data-pick>
-          <button type="button" class="os" aria-haspopup="listbox" aria-expanded="false" aria-label="내 컴퓨터 고르기"><span data-label>Windows 10 · 11</span></button>
-          <ul class="os-list" role="listbox" aria-label="내 컴퓨터" tabindex="-1" hidden>
-            <li role="option" data-file="DDingCut-Setup.exe" aria-selected="true">Windows <span>10 · 11</span></li>
-            <li role="option" data-file="DDingCut-mac-arm64.dmg" aria-selected="false">Mac <span>M칩 (M1 이후)</span></li>
-            <li role="option" data-file="DDingCut-mac-x64.dmg" aria-selected="false">Mac <span>Intel</span></li>
-          </ul>
+<div class="final" id="get"><div class="wrap">
+  <h2>오늘 찍은 영상부터 넣어 보세요</h2>
+  <div class="get">
+        <div class="pick">
+          <div class="os-wrap" data-pick>
+            <button type="button" class="os" aria-haspopup="listbox" aria-expanded="false" aria-label="내 컴퓨터 고르기"><span data-label>Windows 10 · 11</span></button>
+            <ul class="os-list" role="listbox" aria-label="내 컴퓨터" tabindex="-1" hidden>
+              <li role="option" data-file="DDingCut-Setup.exe" aria-selected="true">Windows <span>10 · 11</span></li>
+              <li role="option" data-file="DDingCut-mac-arm64.dmg" aria-selected="false">Mac <span>M칩 (M1 이후)</span></li>
+              <li role="option" data-file="DDingCut-mac-x64.dmg" aria-selected="false">Mac <span>Intel</span></li>
+            </ul>
+          </div>
+          <a class="btn" data-dl href="https://github.com/myoungji-kim/ddingcut/releases/latest">무료로 받기</a>
         </div>
-        <a class="btn" data-dl href="https://github.com/myoungji-kim/ddingcut/releases/latest">무료로 받기</a>
+        <a class="other" data-chip href="#mac-chip" hidden>내 Mac 이 M칩인지 확인하기</a>
+        <div class="phone"><p>띵컷은 PC 프로그램이에요. 이 주소를 PC 로 보내 거기서 받으세요.</p><button type="button" class="btn" data-send>PC 로 주소 보내기</button></div>
       </div>
-      <a class="other" data-chip href="#mac-chip" hidden>내 Mac 이 M칩인지 확인하기</a>
-    </div>
-  </div>
+  <p style="margin-top:28px;font-size:15px">안 되거나 이상하면 <a href="https://docs.google.com/forms/d/e/1FAIpQLSd2314k81K50JMC6Rwv-b1DKJPaS_r3S4v5OIFmmxuEBM4D0g/viewform" target="_blank" rel="noopener">의견 보내기</a>로 알려 주세요(계정 없이 돼요). GitHub 계정이 있다면 <a href="https://github.com/myoungji-kim/ddingcut/issues/new?template=bug.yml">문제 신고</a>도 돼요. 고쳐서 새 판으로 내요.</p>
+</div></div>
 
-  <div class="mini" data-mini hidden>
+<div class="wrap">
+<div class="mini" data-mini hidden>
     <button type="button" class="play" data-play aria-label="재생"><svg viewBox="0 0 16 16" aria-hidden="true"><path data-icon d="M5 3.2v9.6L12.6 8z"/></svg></button>
     <div class="sg" role="group" aria-label="무엇을 들을까요" data-mode><button type="button" aria-pressed="true" data-m="edit">편집 후</button><button type="button" aria-pressed="false" data-m="raw">원본</button></div>
     <span class="mono num ptime" data-time>0:00 / 1:15</span>
@@ -750,10 +895,11 @@ button.x:hover { box-shadow: none; color: var(--fg-1); }
   </div>
 
   <footer>
-    <p>자막은 OpenAI 의 Whisper large-v3-turbo 모델을 <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> 로 돌려 만들어요(둘 다 MIT). 글꼴은 <a href="https://github.com/orioncactus/pretendard">Pretendard</a>(SIL OFL 1.1). 샘플 소리는 띵컷을 만든 띵지로그의 개발기 원본 촬영본이에요.</p>
-    <p>Premiere Pro 는 Adobe 의 상표이고, 띵컷은 Adobe 와 관계없는 개인 프로젝트예요. · <a href="https://github.com/myoungji-kim/ddingcut">GitHub</a></p>
+    <p>자막은 OpenAI 의 Whisper large-v3-turbo 모델을 <a href="https://github.com/SYSTRAN/faster-whisper">faster-whisper</a> 로 돌려 만들어요(둘 다 MIT). 글꼴은 <a href="https://github.com/orioncactus/pretendard">Pretendard</a> · Paperlogy(SIL OFL 1.1). 샘플 소리는 띵컷을 만든 띵지로그의 개발기 원본 촬영본이에요.</p>
+    <p>Premiere Pro 는 Adobe 의 상표이고, 띵컷은 Adobe 와 관계없는 개인 프로젝트예요. · <a href="https://github.com/myoungji-kim/ddingcut">GitHub</a> · <a href="https://github.com/myoungji-kim/ddingcut/blob/main/NOTICE.md">이용 조건 · 오픈소스 고지</a></p>
   </footer>
 </div>
+
 
 <script>
 (function () {
@@ -844,342 +990,64 @@ button.x:hover { box-shadow: none; color: var(--fg-1); }
     });
   });
 
-  // 샘플(촬영 원본 1분 15초)의 컷. 이 페이지의 영상 소리(media/sample.mp4)와 원본 전체에서 잘라 온 자막을 앱에 넣었을 때 컷 목록에 나온 그대로다.
-  // ponytail: 손으로 옮겨 적었다. 소리를 다시 만들거나 탐지 기본값을 바꾸면 앱의 컷 목록을 보고 다시 옮긴다.
-  var TOTAL = 74.5;
-  var CUTS = [
-    { t: 0.000, d: 2.90, r: 'r', tc: '00;00;00;00', why: '무음 0.9초 + “그래서 제가 영상을 하나” ×2' },
-    { t: 8.367, d: 11.12, r: 's', tc: '00;00;08;11', why: '다시 시작 “그래서 20분짜리를 편집한다 하면은” + 6.3초 + 1.1초' },
-    { t: 21.733, d: 0.38, r: 's', tc: '00;00;21;22', why: '0.6초' },
-    { t: 25.700, d: 0.62, r: 's', tc: '00;00;25;21', why: '0.9초' },
-    { t: 27.500, d: 17.06, r: 's', tc: '00;00;27;15', why: '7.7초 + 다시 시작 “근데 제가 제일 답답했던 건 그 100분은” + 1.6초 + 1.0초' },
-    { t: 49.367, d: 6.25, r: 's', tc: '00;00;49;11', why: '반복 “지금 제가 말하는 것만 하더라도” ×2 + 3.2초 + 1.3초' },
-    { t: 61.033, d: 10.28, r: 's', tc: '00;01;01;01', why: '10.5초' },
-  ];
-  var NAME = { s: '무음', f: '어·음', r: '반복' }, COLOR = { s: 'var(--silence)', f: 'var(--filler)', r: 'var(--repeat)' };
-  CUTS.forEach(function (c) { c.on = true; });
-  function fmt(sec) { sec = Math.round(sec); return Math.floor(sec / 60) + ':' + String(sec % 60).padStart(2, '0'); }
-  function cutSum() { return CUTS.reduce(function (a, c) { return a + (c.on ? c.d : 0); }, 0); }
-
-  // 말 구간의 막대 파형. 정해진 씨앗이라 새로고침해도 모양이 같다.
-  var waveColor = getComputedStyle(document.documentElement).getPropertyValue('--wave').trim(), seed = 7, waves = {};
-  function rnd() { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; }
-  function wave(key, len) {
-    if (waves[key]) return waves[key];
-    var n = Math.max(2, Math.round(len * 3)), bars = '';
-    for (var i = 0; i < n; i++) { var h = 12 + Math.round(rnd() * 26); bars += '<rect x="' + (i * 6 + 1.5) + '" y="' + (20 - h / 2) + '" width="3" height="' + h + '" rx="1.5"/>'; }
-    return (waves[key] = 'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="' + 6 * n + '" height="40"><g fill="' + waveColor + '">' + bars + '</g></svg>') + '")');
-  }
-  var before = document.querySelector('[data-lane="before"]'), after = document.querySelector('[data-lane="after"]');
-  function lanes() {
-    before.textContent = ''; after.textContent = '';
-    function seg(lane, dur, cls, bg) {
-      var el = document.createElement('div');
-      el.className = 'ls ' + cls; el.style.setProperty('--d', dur);
-      if (bg) el.style.backgroundImage = bg;
-      lane.appendChild(el);
-    }
-    var t = 0;
-    CUTS.forEach(function (c, i) {
-      if (c.t > t) { var w = wave('t' + i, c.t - t); seg(before, c.t - t, 'talk', w); seg(after, c.t - t, 'talk', w); }
-      // 되살린 컷은 원본에서는 빈 칸으로, 다듬은 뒤에는 남은 구간으로 보인다
-      if (c.on) seg(before, c.d, c.r);
-      else { seg(before, c.d, 'kept'); seg(after, c.d, 'kept'); }
-      t = c.t + c.d;
-    });
-    if (t < TOTAL) { var w = wave('end', TOTAL - t); seg(before, TOTAL - t, 'talk', w); seg(after, TOTAL - t, 'talk', w); }
-    after.style.width = ((TOTAL - cutSum()) / TOTAL * 100) + '%';
-    // 막대를 새로 그리면 재생헤드도 다시 붙인다(재생 칸이 만들어지기 전의 첫 그리기에서는 아직 없다)
-    if (heads) { before.appendChild(heads[0]); after.appendChild(heads[1]); paint(); }
-  }
-
-  var heads = null;
-  // ── 체험판 — 영상 하나, 탭 둘(자막 고치기 · 자막 모양). 어느 탭에서 바꿔도 왼쪽 영상 · 자막 · 길이에 바로 나온다 ──────────
-  // 자막 14줄 — 샘플을 앱에 넣었을 때 자막 목록 그대로(시각은 원본 기준 초). '이거의'는 Whisper 가 실제로 틀린 말이다(말은 '이거에').
-  var CUES = [
-    [0.52, 5.22, '00;00;00;16', '그래서 제가 영상을 하나 그래서 제가 영상을 하나 올리겠다 하면은'],
-    [5.22, 8.38, '00;00;05;06', '한 이틀은 붙잡고 계속했던 것 같아요'],
-    [8.38, 18.7, '00;00;08;11', '그래서 20분짜리를 편집한다 하면은 최소 다섯 번을 봐'],
-    [18.7, 21.72, '00;00;18;20', '그래서 20분짜리를 편집한다 하면은'],
-    [21.72, 25.58, '00;00;21;21', '컷편집만 최소 다섯 번을 돌려보니까 한 100분?'],
-    [25.78, 27.34, '00;00;25;23', '최소 100분이죠'],
-    [35.21, 37.41, '00;00;35;05', '근데 제가 제일 답답했던 건'],
-    [37.41, 40.65, '00;00;37;11', '그 100분은 사람이 판단할 필요가 많이 없다는'],
-    [41.63, 46.21, '00;00;41;18', '근데 제가 제일 답답했던 건 근데 제가 제일 답답했던 건'],
-    [46.21, 49.41, '00;00;46;05', '그 100분은 사람의 판단이 생각보다 많이 필요 없어요'],
-    [49.41, 54.51, '00;00;49;11', '지금 제가 말하는 것만 하더라도'],
-    [54.51, 58.95, '00;00;54;14', '지금 제가 말하는 것만 하더라도 필요한 말만 남기고'],
-    [58.95, 60.71, '00;00;58;27', '나머지는 잘라서 없애면 되잖아요'],
-    [60.71, 73.89, '00;01;00;21', '근데 이거의 시간을 쓰는 게 너무 아까웠던 거죠'],
-  ].map(function (c, i) { return { i: i, a: c[0], b: c[1], tc: c[2], text: c[3], first: c[3], sfx: false, edited: false }; });
-  // 컷이 정해진 뒤의 줄 글 — 앱처럼 잘린 말은 자막에서도 빠진다(core/caption-edit.ts keptCues). 고친 줄은 고친 글 그대로
-  function keptBase(c) {
-    var map = WORDCUT[c.i] || {};
-    return c.first.split(' ').filter(function (w, j) { return !(map[j] !== undefined && CUTS[map[j]].on); }).join(' ');
-  }
-  function cueText(c) { return c.edited ? c.text : keptBase(c); }
-  // 줄의 몇째 낱말이 어느 컷에 드는지 — 앱 컷 목록의 「근거」 그대로
-  var WORDCUT = {0: {0: 0, 1: 0, 2: 0, 3: 0}, 2: {0: 1, 1: 1, 2: 1, 3: 1, 4: 1, 5: 1, 6: 1, 7: 1}, 6: {0: 4, 1: 4, 2: 4, 3: 4, 4: 4}, 7: {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4, 6: 4}, 8: {0: 4, 1: 4, 2: 4, 3: 4, 4: 4}, 10: {0: 5, 1: 5, 2: 5, 3: 5, 4: 5}};
-  var SFX_CUES = [0, 3, 5, 11, 13];
-  function esc(s) { return s.replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); }
-  // 자막은 말이 끝난 뒤 조금 더 남긴다 — 앱의 SRT 처럼 다음 줄 전까지 깜빡이지 않게
-  function cueAt(t) { return CUES.filter(function (c) { return t >= c.a && t < c.b + .4; })[0]; }
-  function cutAt(t) { return CUTS.filter(function (c) { return c.on && t >= c.t && t < c.t + c.d; })[0]; }
-
-  // 탭
-  var tabs = [].slice.call(document.querySelectorAll('[data-tab]'));
-  function openTab(name) {
-    tabs.forEach(function (b) { b.setAttribute('aria-selected', b.dataset.tab === name); b.tabIndex = b.dataset.tab === name ? 0 : -1; });
-    document.querySelectorAll('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== name; });
-  }
-  tabs.forEach(function (b, i) {
-    b.addEventListener('click', function () { openTab(b.dataset.tab); });
-    b.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { var n = tabs[(i + d + tabs.length) % tabs.length]; openTab(n.dataset.tab); n.focus(); }
-    });
-  });
-  document.querySelectorAll('[data-try]').forEach(function (b) {
-    b.addEventListener('click', function () { openTab(b.dataset.try); document.getElementById('demo').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
-  });
-
-  // 자막 판 — 앱처럼 잘린 말은 줄 안에 사유 색 취소선, 누르면 살아난다. 말 밖을 누르면 남는 글을 고친다
-  var subPanel = document.querySelector('[data-panel="sub"]'), cueBox = subPanel.querySelector('[data-cues]');
-  var cutsumEl = subPanel.querySelector('[data-cutsum]');
-  var pop = new Audio('sfx/pop.mp3'), all = subPanel.querySelector('[data-sfx-all]'), sfxOn = true;
-  function ring(el) {
-    try { var a = pop.cloneNode(); a.volume = .6; a.play().catch(function () {}); } catch (e) {}
-    if (el) { el.classList.remove('ping'); void el.offsetWidth; el.classList.add('ping'); }
-  }
-  function count() {
-    var n = CUES.filter(function (c) { return SFX_CUES.indexOf(c.i) >= 0 && !c.sfx; }).length;
-    all.textContent = '제안 ' + n + '개 받기'; all.disabled = !n;
-  }
-  function gone(c) { return CUTS.reduce(function (n, k) { return n + (k.on ? Math.max(0, Math.min(k.t + k.d, c.b) - Math.max(k.t, c.a)) : 0); }, 0); }
-  function drawRow(c) {
-    var map = WORDCUT[c.i] || {}, said = c.said;
-    if (c.edited) said.textContent = c.text;
-    else said.innerHTML = c.first.split(' ').map(function (w, j) {
-      var k = map[j];
-      if (k === undefined) return esc(w);
-      var on = CUTS[k].on;
-      return '<button type="button" class="x ' + (/^[어음]$/.test(w) ? 'f' : 'r') + (on ? '' : ' off') + '" data-cut="' + k + '" aria-pressed="' + on + '" title="' + (on ? '눌러서 되살리기' : '눌러서 다시 자르기') + '">' + esc(w) + '</button>';
-    }).join(' ');
-    var whole = !c.edited && keptBase(c) === '';
-    c.row.classList.toggle('cut', whole);
-    var g = gone(c), tags = '';
-    if (c.edited) tags += '<span class="tag edit">고침</span>';
-    // 말이 줄 안에 표시되지 않는 컷(무음 · 고친 줄)만 길이 칩으로
-    if (g >= .05 && (c.edited || !Object.keys(map).length)) tags += '<span class="tag mono">✂ −' + g.toFixed(1) + '초</span>';
-    c.tags.innerHTML = tags;
-    if (c.sfxBtn && !whole) c.tags.appendChild(c.sfxBtn);
-  }
-  function take(c) { c.sfx = true; c.sfxBtn.classList.remove('sug'); c.sfxBtn.title = '효과음 뽁'; }
-  CUES.forEach(function (c) {
-    var row = document.createElement('div');
-    row.className = 'sl-row';
-    row.innerHTML = '<button type="button" class="tm" aria-label="' + c.tc + ' 부터 듣기">' + c.tc + '</button><div class="tx"><span class="said"></span><input hidden aria-label="' + c.tc + ' 자막"></div><span class="tags"></span>';
-    c.row = row; c.said = row.querySelector('.said'); c.inp = row.querySelector('input'); c.tags = row.querySelector('.tags');
-    if (SFX_CUES.indexOf(c.i) >= 0) {
-      var b = c.sfxBtn = document.createElement('button');
-      b.type = 'button'; b.className = 'tag sfx sug'; b.textContent = '♪ 뽁'; b.title = '제안 — 눌러서 들어 보고 받기';
-      b.addEventListener('click', function () { take(c); ring(b); count(); });
-    }
-    row.querySelector('.tm').addEventListener('click', function () { playFrom(c.a); });
-    c.said.addEventListener('click', function (e) {
-      var x = e.target.closest('[data-cut]');
-      if (x) { var k = CUTS[+x.dataset.cut]; k.on = !k.on; render(); return; }
-      if (row.classList.contains('cut')) return;
-      // 고치는 동안은 남는 글만 — 앱의 글 칸과 같다
-      c.inp.value = cueText(c); c.said.hidden = true; c.inp.hidden = false; c.inp.focus();
-    });
-    function done() {
-      if (c.inp.hidden) return;
-      c.edited = c.inp.value !== keptBase(c);
-      c.text = c.edited ? c.inp.value : c.first;
-      c.inp.hidden = true; c.said.hidden = false;
-      drawRow(c); paint();
-    }
-    c.inp.addEventListener('blur', done);
-    c.inp.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === 'Escape') { e.preventDefault(); done(); } });
-    c.inp.addEventListener('input', function () { c.text = c.inp.value; c.edited = true; paint(); });
-    cueBox.appendChild(row);
-  });
-  all.addEventListener('click', function () {
-    var first = null;
-    CUES.forEach(function (c) { if (c.sfxBtn && !c.sfx) { take(c); first = first || c.sfxBtn; } });
-    if (first) ring(first);
-    count();
-  });
-  subPanel.querySelector('[data-sfx-on]').addEventListener('click', function () {
-    sfxOn = this.getAttribute('aria-pressed') !== 'true';
-    this.setAttribute('aria-pressed', sfxOn); subPanel.classList.toggle('sfx-off', !sfxOn);
-    all.hidden = !sfxOn;
-  });
-  count();
-
-  // 자막 모양 — 앱의 템플릿 둘(src/core/caption-style.ts)과 손잡이. 크기는 1080 높이 기준이고, 왼쪽 영상이 곧 미리보기다
-  var TPL = {
-    outline: [{ outline: 4, shadow: 2, box: false }, '글자에 테두리를 둘러요. 어떤 배경에서도 읽혀요.'],
-    box: [{ outline: 12, shadow: 0, box: true }, '반투명 검은 띠 위에 글자를 얹어요. 배경이 복잡해 글자가 묻힐 때 가장 잘 읽혀요.'],
-  };
-  var look = { tpl: 'outline', size: 50, color: '#ffffff', pos: 14 };
-  var vbox = document.querySelector('.vbox'), capBox = document.querySelector('[data-capbox-main]'), cap = document.querySelector('[data-cap-main]');
-  var stylePanel = document.querySelector('[data-panel="style"]'), tplNote = stylePanel.querySelector('[data-tpl-note]');
-  function styleCap() {
-    var t = TPL[look.tpl][0], k = vbox.clientHeight / 1080, px = function (v) { return (v * k).toFixed(2) + 'px'; };
-    cap.style.cssText = 'font-size:' + px(look.size) + ';font-weight:700;color:' + look.color + ';line-height:1.3;letter-spacing:-.02em;' +
-      (t.box ? 'background:rgba(12,12,12,.62);padding:' + px(t.outline * .5) + ' ' + px(t.outline) + ';border-radius:' + px(4) + ';'
-             : '-webkit-text-stroke:' + px(t.outline * 2) + ' #111;paint-order:stroke fill;') +
-      (t.shadow ? 'text-shadow:0 ' + px(t.shadow) + ' ' + px(t.shadow * 2) + ' #000;' : '');
-    capBox.style.top = capBox.style.transform = '';
-    capBox.style.bottom = px(look.pos / 100 * 1080);
-    tplNote.textContent = TPL[look.tpl][1];
-    stylePanel.querySelector('[data-size-v]').textContent = look.size + 'px';
-    stylePanel.querySelector('[data-pos-v]').textContent = look.pos + '%';
-  }
-  function pick(group, attr, key) {
-    stylePanel.querySelector(group).addEventListener('click', function (e) {
-      var b = e.target.closest('button');
-      if (!b) return;
-      look[key] = b.dataset[attr];
-      this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-      styleCap(); paint();
-    });
-  }
-  pick('[data-tpl]', 't', 'tpl');
-  pick('[data-color]', 'c', 'color');
-  stylePanel.querySelector('[data-size]').addEventListener('input', function () { look.size = +this.value; styleCap(); paint(); });
-  stylePanel.querySelector('[data-pos]').addEventListener('input', function () { look.pos = +this.value; styleCap(); paint(); });
-  if ('ResizeObserver' in window) new ResizeObserver(styleCap).observe(vbox);
-  styleCap();
-
-  // 재생 — 영상 하나를 모두가 같이 쓴다. 편집 후는 켜 둔 컷을 건너뛰고, 원본은 그대로(앱의 [편집 후 · 원본])
-  var media = document.querySelector('[data-media]'), mode = 'edit', ticking = false, preview = null, lastT = 0, started = false;
-  // 통째로 받아 blob 으로 튼다 — 범위 요청을 못 받는 서버(파이썬 http.server 등)에서는 옮겨 보지 못한다. 3MB 남짓이다.
-  fetch(media.dataset.src).then(function (r) { return r.blob(); }).then(function (b) { media.src = URL.createObjectURL(b); })
-    .catch(function () { media.src = media.dataset.src; });
-  heads = [before, after].map(function (lane) { var d = document.createElement('div'); d.className = 'ph'; d.hidden = true; lane.appendChild(d); return d; });
-  function edited(t) { return t - CUTS.reduce(function (a, c) { return a + (c.on ? Math.max(0, Math.min(t, c.t + c.d) - c.t) : 0); }, 0); }
-  function original(e) {
-    // 다듬은 뒤의 시각 → 원본 시각. 켜 둔 컷을 차례로 건너뛰며 센다
-    var t = e;
-    CUTS.forEach(function (c) { if (c.on && t >= c.t) t += c.d; });
-    return Math.min(t, TOTAL);
-  }
-  var playBtns = document.querySelectorAll('[data-play]'), timeEls = document.querySelectorAll('[data-time]'), miniCap = document.querySelector('[data-mini-cap]');
-  var nowKey = null;
-  // 열린 탭 안에서만 지금 줄을 따라 내려간다(페이지는 움직이지 않는다)
-  function follow(el) {
-    var box = el && el.closest('[data-panel]');
-    if (!box || box.hidden) return;
-    var top = el.offsetTop - box.offsetTop, bottom = top + el.offsetHeight;
-    if (top < box.scrollTop || bottom > box.scrollTop + box.clientHeight) box.scrollTop = top - 48;
-  }
-  function paint() {
-    if (!media) return;
-    var t = media.currentTime || 0, kept = TOTAL - cutSum(), inCut = cutAt(t), playing = !media.paused;
-    heads[0].hidden = false; heads[0].style.left = (t / TOTAL * 100) + '%';
-    heads[1].hidden = !!inCut; heads[1].style.left = (edited(t) / kept * 100) + '%';
-    var label = mode === 'edit' ? fmt(edited(t)) + ' / ' + fmt(kept) : fmt(t) + ' / ' + fmt(TOTAL);
-    timeEls.forEach(function (el) { el.textContent = label; });
-    var cue = cueAt(t), active = playing || t > 0;
-    cap.textContent = cue && active ? (mode === 'edit' ? cueText(cue) : cue.text) : '';
-    if (miniCap) miniCap.textContent = cue ? cue.text : '';
-    var key = active && cue ? CUES.indexOf(cue) : null;
-    if (key !== nowKey) {
-      CUES.forEach(function (c) { c.row.classList.toggle('now', c === cue && active); });
-      if (cue && playing) follow(cue.row);
-      nowKey = key;
-    }
-  }
-  function tick() {
-    var t = media.currentTime;
-    if (preview !== null && t >= preview) { media.pause(); preview = null; }
-    else if (mode === 'edit' && preview === null) {
-      var c = cutAt(t);
-      // 끝 컷을 건너뛰면 갈 곳이 없다 — 끝에 세우고 멈춘다(끝으로 옮기기만 하면 ended 가 오지 않아 계속 '재생 중'이다)
-      if (c && c.t + c.d >= TOTAL - .05) { media.pause(); media.currentTime = TOTAL; }
-      else if (c) { media.currentTime = c.t + c.d + .01; lastT = media.currentTime; }
-    }
-    // 받은 효과음은 그 줄 처음에 닿을 때 울린다. 건너뛰거나 옮겨 간 자리에서는 울리지 않는다
-    t = media.currentTime;
-    if (sfxOn && t > lastT && t - lastT < .5) CUES.forEach(function (c) { if (c.sfx && lastT < c.a && t >= c.a) ring(); });
-    lastT = t;
-    paint();
-    if (!media.paused) requestAnimationFrame(tick); else ticking = false;
-  }
-  function setIcons(playing) {
-    playBtns.forEach(function (b) {
-      b.querySelector('[data-icon]').setAttribute('d', playing ? 'M4 3h3v10H4zM9 3h3v10H9z' : 'M5 3.2v9.6L12.6 8z');
-      b.setAttribute('aria-label', playing ? '멈추기' : '재생');
-    });
-  }
-  playBtns.forEach(function (b) {
-    b.addEventListener('click', function () {
-      preview = null;
-      if (media.paused) { if (media.ended || media.currentTime >= TOTAL - .05) media.currentTime = 0; lastT = media.currentTime; media.play(); }
-      else media.pause();
-    });
-  });
-  media.addEventListener('play', function () { started = true; mini(); setIcons(true); if (!ticking) { ticking = true; tick(); } });
-  media.addEventListener('pause', function () { setIcons(false); paint(); });
-  media.addEventListener('ended', function () { setIcons(false); paint(); });
-  media.addEventListener('loadeddata', paint);
-  media.addEventListener('click', function () { playBtns[0].click(); });
-  document.querySelectorAll('[data-mode]').forEach(function (g) {
-    g.addEventListener('click', function (e) {
-      var b = e.target.closest('button');
-      if (!b) return;
-      mode = b.dataset.m;
-      document.querySelectorAll('[data-mode] button').forEach(function (x) { x.setAttribute('aria-pressed', x.dataset.m === mode); });
-      paint();
-    });
-  });
-  function playFrom(t) { preview = null; media.currentTime = lastT = t; paint(); if (media.paused) media.play(); }
-  // 막대를 누르면 그 자리로. 위 막대는 원본 시각, 아래 막대는 다듬은 뒤의 시각이다
-  before.addEventListener('click', function (e) { var r = before.getBoundingClientRect(); media.currentTime = lastT = (e.clientX - r.left) / r.width * TOTAL; paint(); });
-  after.addEventListener('click', function (e) { var r = after.getBoundingClientRect(); media.currentTime = lastT = original((e.clientX - r.left) / r.width * (TOTAL - cutSum())); paint(); });
-
-  // 따라다니는 재생 막대 — 한 번 틀고 나서 체험판이 화면 밖으로 나가면 나온다
-  var miniBar = document.querySelector('[data-mini]'), demoSeen = true;
-  function mini() { miniBar.hidden = !started || demoSeen; }
-  if ('IntersectionObserver' in window) {
-    new IntersectionObserver(function (es) { demoSeen = es[0].isIntersecting; mini(); }).observe(document.getElementById('demo'));
-  }
-
-  function render() {
-    var sum = cutSum(), on = CUTS.filter(function (c) { return c.on; }).length;
-    document.querySelector('[data-len]').textContent = fmt(TOTAL - sum);
-    document.querySelector('[data-saved]').textContent = on ? on + '곳에서 ' + Math.round(sum) + '초를 덜어 냈어요' : '하나도 자르지 않았어요';
-    CUES.forEach(drawRow);
-    // 요약 한 줄 — 켜진 말 컷만 센다(무음은 타임라인이 보여 준다). 앱의 #capCutSum
-    var said = {};
-    CUES.forEach(function (c) { Object.keys(WORDCUT[c.i] || {}).forEach(function (j) { var k = WORDCUT[c.i][j]; if (CUTS[k].on) said[k] = 1; }); });
-    var n = Object.keys(said).length;
-    cutsumEl.innerHTML = (n ? '<span class="ln"></span>반복 <b>' + n + '</b>' : '') + '<span class="grow"></span>잘린 말을 누르면 살아나요';
-    lanes();
-  }
-  render();
 })();
 </script>
-<script data-goatcounter="https://ddingcut.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 <script>
 // 휴대폰이면 받기 대신 PC 로 주소 보내기 · 데모 영상이 멈춰 있으면 큰 ▶
 (function () {
   if (/Android|iPhone|iPad|iPod/.test(navigator.userAgent)) document.documentElement.classList.add('is-phone');
   document.querySelectorAll('[data-send]').forEach(function (b) {
     b.addEventListener('click', function () {
-      var url = 'https://myoungji-kim.github.io/ddingcut/';
+      var url = 'https://ddingji.com/ddingcut/';
       if (navigator.share) navigator.share({ title: '띵컷 — PC 에서 받기', url: url }).catch(function () {});
       else navigator.clipboard.writeText(url).then(function () { b.textContent = '주소를 복사했어요'; });
     });
   });
-  var v = document.querySelector('[data-media]'), sp = document.querySelector('[data-stage-play]');
-  function paint() { sp.hidden = !v.paused; }
-  sp.addEventListener('click', function () { document.querySelector('[data-play]').click(); });
-  v.addEventListener('play', paint); v.addEventListener('pause', paint);
 })();
 </script>
+<script>
+(function () {
+  if (!document.querySelector('[data-slides]')) return;
+  var s = document.querySelector('[data-slides]'), d = [].slice.call(document.querySelectorAll('[data-dots] button'));
+  d.forEach(function (b, i) { b.addEventListener('click', function () { s.scrollTo({ left: i * s.clientWidth, behavior: 'smooth' }); }); });
+  s.addEventListener('scroll', function () { var at = Math.round(s.scrollLeft / s.clientWidth); d.forEach(function (b, i) { b.setAttribute('aria-current', i === at); }); });
+})();
+</script>
+<dialog id="app-pop" aria-label="띵컷 체험"><div class="bar"><b>띵컷 체험</b><span>샘플 영상이 들어 있어요. 가져오기 · 내보내기는 설치한 띵컷에서 돼요.</span><button type="button" data-close>닫기 ✕</button></div><iframe title="띵컷"></iframe></dialog>
+<style>
+.peek { display: block; width: 100%; margin: 36px 0 0; padding: 10px; cursor: pointer; border-radius: 20px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--lift); } .peek img { display: block; width: 100%; height: auto; border-radius: 12px; }
+@media (max-width: 900px) { .peek { pointer-events: none; padding: 5px; } }
+.big { text-align: center; margin: 28px 0 0; } .big .btn { border: 0; cursor: pointer; }
+#app-pop { width: 97vw; height: 94vh; max-width: none; max-height: none; padding: 0; border: 0; border-radius: 16px; overflow: hidden; background: var(--win); color: var(--fg-1); }
+#app-pop[open] { display: flex; flex-direction: column; }
+#app-pop::backdrop { background: rgba(10,10,20,.6); backdrop-filter: blur(6px); }
+#app-pop .bar { display: flex; align-items: center; gap: 12px; padding: 8px 16px; } #app-pop .bar span { color: var(--fg-3); font-size: 14px; }
+#app-pop .bar button { margin-left: auto; font: inherit; border: 0; background: var(--bg-3); color: inherit; border-radius: 8px; padding: 6px 12px; cursor: pointer; }
+#app-pop iframe { flex: 1; border: 0; width: 100%; }
+.big span { display: none; margin-top: 8px; color: var(--fg-3); font-size: 15px; }
+@media (max-width: 900px) { .big .btn { display: none; } .big span { display: block; } }
+</style>
+<script>
+(function () {
+  var pop = document.getElementById('app-pop'), frame = pop.querySelector('iframe');
+  frame.addEventListener('load', function () {
+    var input = frame.contentDocument.getElementById('file');
+    if (!input) return;
+    Promise.all(['media/sample.mp4', 'app/sample.json'].map(function (u) {
+      return fetch(u).then(function (r) { return r.blob(); });
+    })).then(function (b) {
+      var w = frame.contentWindow, dt = new w.DataTransfer();
+      dt.items.add(new w.File([b[0]], 'sample.mp4', { type: 'video/mp4' }));
+      dt.items.add(new w.File([b[1]], 'sample.json'));
+      input.files = dt.files;
+      input.dispatchEvent(new w.Event('change'));
+    });
+  });
+  document.querySelectorAll('[data-pop]').forEach(function (b) { b.addEventListener('click', function () { pop.showModal(); frame.src = 'app/cut-planner.html'; }); });
+  pop.querySelector('[data-close]').addEventListener('click', function () { pop.close(); });
+  pop.addEventListener('close', function () { frame.src = 'about:blank'; });
+})();
+</script>
+<script data-goatcounter="https://ddingcut.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

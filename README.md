@@ -6,17 +6,17 @@
 </p>
 
 <p align="center">
-  <a href="https://myoungji-kim.github.io/ddingcut/#get"><b>Windows 받기</b></a>
+  <a href="https://ddingji.com/ddingcut/#get"><b>Windows 받기</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/myoungji-kim/ddingcut/releases/latest"><b>Mac 받기</b></a>
   &nbsp;·&nbsp;
-  <a href="https://myoungji-kim.github.io/ddingcut/">소개 페이지</a>
+  <a href="https://ddingji.com/ddingcut/">소개 페이지</a>
 </p>
 
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="img/app-dark.png">
-    <img src="img/app-light.png" alt="띵컷 화면 — 1분 15초 샘플이 26초로 줄었어요. 잘린 말은 자막 줄 안에 취소선으로, 타임라인에는 색으로 보여요." width="860">
+    <img src="img/app-light.png" alt="띵컷 화면 — 1분 14초 샘플이 26초로 줄었어요. 잘린 말은 자막 줄 안에 취소선으로, 타임라인에는 색으로 보여요." width="860">
   </picture>
 </p>
 
@@ -36,13 +36,13 @@
 | Mac (M1 이후) | `DDingCut-mac-arm64-<판>.dmg` |
 | Mac (Intel) | `DDingCut-mac-x64-<판>.dmg` |
 
-[소개 페이지](https://myoungji-kim.github.io/ddingcut/#get)의 받기 단추가 알맞은 파일을 골라 줘요. 직접 고르려면 [Releases](https://github.com/myoungji-kim/ddingcut/releases/latest) 맨 위 판에서 받아요. 파일 이름의 `<판>`은 판 번호(예: 0.3.6)예요. 빈 공간 5GB가 필요하고, macOS 12 이상이에요.
+[소개 페이지](https://ddingji.com/ddingcut/#get)의 받기 단추가 알맞은 파일을 골라 줘요. 직접 고르려면 [Releases](https://github.com/myoungji-kim/ddingcut/releases/latest) 맨 위 판에서 받아요. 파일 이름의 `<판>`은 판 번호(예: 1.0.0)예요. 빈 공간 5GB가 필요하고, macOS 12 이상이에요.
 
 ## 처음 켤 때
 
 아직 서명하지 않은 프로그램이라 **처음 한 번은 경고가 떠요.** 고장이 아니에요.
 
-- **Windows** — "PC 보호" 창에서 본문 아래의 작은 **[추가 정보]** → **[실행]**. 그림으로 보려면 [소개 페이지](https://myoungji-kim.github.io/ddingcut/#install).
+- **Windows** — "PC 보호" 창에서 본문 아래의 작은 **[추가 정보]** → **[실행]**. 그림으로 보려면 [소개 페이지](https://ddingji.com/ddingcut/#install).
 - **Mac** — 응용 프로그램 폴더로 옮겨 켜고, 막히면 **시스템 설정 → 개인정보 보호 및 보안** 맨 아래의 [그래도 열기].
 
 <details>
