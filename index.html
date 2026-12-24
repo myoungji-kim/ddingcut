@@ -432,13 +432,6 @@ section { padding-top: 128px; }
 .ui-tl svg { display: block; width: 100%; height: 100%; stroke: var(--wave); stroke-width: .6; }
 .ui-tl i { position: absolute; top: 0; bottom: 0; background: color-mix(in srgb, var(--c) 45%, transparent); box-shadow: inset 1px 0 var(--c), inset -1px 0 var(--c); }
 .ui-tl .spd { opacity: 1; background: var(--bg-3); box-shadow: inset 0 0 0 1.5px var(--fg-3); display: grid; place-items: center; font-size: 10px; font-weight: 600; color: var(--fg-1); font-style: normal; }
-.ui-frame { position: relative; height: 98px; border-radius: 8px; background: linear-gradient(160deg, #3a3f4a, #1d2027); overflow: hidden; }
-.ui-frame .cp { position: absolute; left: 0; right: 0; text-align: center; font-weight: 600; color: #fff; font-size: 17px; -webkit-text-stroke: 3px #000; paint-order: stroke fill; }
-.ui-frame .cp.box { -webkit-text-stroke: 0; }
-.ui-frame .cp.box span { padding: 2px 10px; border-radius: 4px; background: rgba(12,12,12,.62); }
-.ui-seg { display: flex; gap: 4px; margin-top: 10px; }
-.ui-seg span { flex: 1; padding: 3px 0; border-radius: 6px; background: var(--bg-1); text-align: center; font-size: 11px; font-weight: 600; color: var(--fg-3); }
-.ui-seg span.on { background: var(--bg-3); color: var(--fg-1); }
 .ui-clip { display: flex; justify-content: space-between; padding: 7px 10px; border-radius: 8px; background: var(--bg-1); }
 .ui-clip + .ui-clip { margin-top: 6px; }
 .ui-clip .num { font-family: var(--mono); font-size: 11px; color: var(--fg-3); }
@@ -584,8 +577,7 @@ mark { color: inherit; background: linear-gradient(var(--mark), var(--mark)) 0 8
 .pane .ui { background: none; border: 0; padding: 0; min-height: 0; font-size: 16px; }
 .pane .ui-line { padding: 13px 16px; border-radius: 12px; box-shadow: var(--soft); background: var(--card); }
 .pane .ui-line .tc { font-size: 12px; } .pane .ui-line .chip { font-size: 13px; padding: 1px 10px; }
-.pane .ui-frame { height: 210px; border-radius: 16px; } .pane .ui-frame .cp { font-size: 25px; }
-.pane .ui-seg span { padding: 8px 0; font-size: 14px; }
+
 .pane .ui-clip { padding: 12px 16px; background: var(--card); border-radius: 12px; }
 .pane .ui-tl { background: var(--card); }
 .num-big { font-size: 56px; line-height: 1; letter-spacing: -.04em; color: var(--brand); margin-bottom: 12px; }
@@ -599,6 +591,14 @@ mark { color: inherit; background: linear-gradient(var(--mark), var(--mark)) 0 8
 .stats span { font-size: 15px; color: var(--fg-2); }
 
 /* 프리미어로 */
+.cap-pick img { display: block; width: 100%; height: auto; border-radius: 12px; }
+.cap-pick:has(#cp-band:checked) > img:nth-of-type(1), .cap-pick:has(#cp-basic:checked) > img:nth-of-type(2) { display: none; }
+.cap-pick div { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+.cap-pick label { position: relative; font-size: 14px; color: var(--fg-3); text-align: center; cursor: pointer; }
+.cap-pick input { position: absolute; opacity: 0; }
+.cap-pick label img { margin-bottom: 8px; border-radius: 10px; outline: 2px solid transparent; outline-offset: 2px; }
+.cap-pick label:has(:checked) { font-weight: 600; color: var(--fg-1); } .cap-pick :checked + img { outline-color: var(--brand); }
+.cap-pick :focus-visible + img { outline-color: var(--fg-1); }
 .send { display: grid; grid-template-columns: minmax(0, 1fr) 44px minmax(0, 1.25fr); gap: 20px; align-items: center; max-width: 960px; margin: 56px auto 0; }
 .send .from { align-self: stretch; border: 1px solid var(--edge); display: flex; flex-direction: column; padding: 22px; border-radius: 24px; background: #fff; box-shadow: var(--lift); overflow: hidden; }
 .send .from p { margin-bottom: 14px; font-size: 14px; color: var(--fg-1); }
@@ -743,14 +743,9 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
 <style>
 :root { color-scheme: light; }
 @font-face { font-family: 'Cap'; src: url(fonts/caption-paperlogy.woff2) format('woff2'); font-weight: 800; font-display: swap; }
-.rows .ui-frame { background: linear-gradient(160deg, #8FB6FF 0%, #B9A6F5 55%, #F6C9B8 100%); }
-.rows .ui-frame .cp { font-family: 'Cap', 'Wanted Sans', sans-serif; font-weight: 800; font-size: 26px; color: #fff; -webkit-text-stroke: 0; text-shadow: 0 2px 0 rgba(30,25,70,.55), 0 4px 18px rgba(30,25,70,.45); }
-@media (max-width: 600px) { .rows .ui-frame .cp { font-size: 19px; } }
 </style>
 <style>
-.rows .ui-frame { background: linear-gradient(160deg, #4A4C55, #23242B); }
 </style>
-<style>.rows .ui-frame .cp-img { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); max-width: 92%; height: auto; }</style>
 </head>
 <body>
 <div class="top">
@@ -804,7 +799,7 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
   <div class="rows">
     <div class="row2"><div class="pane"><div class="ui"><div class="ui-line"><span class="tc">00;00;31;02</span><span class="g">하루 동안 약을 먹었으니까</span></div><div class="ui-line on"><span class="tc">00;00;33;15</span><span class="g">다음날은 괜찮겠지?<span style="border-left:1.5px solid var(--fg-1);margin-left:1px"></span></span></div><div class="ui-line"><span class="tc">00;00;36;09</span><span class="g">그런데 아니었어요</span></div></div></div><div><h3>자막은 글처럼 고쳐요</h3><p>틀린 글자를 고치고, 필요 없는 줄을 지우면 영상도 같이 잘려요. 같은 오타는 찾아 바꾸기로 한 번에 고쳐요.</p></div></div>
     <div class="row2"><div class="pane"><div class="ui"><div class="ui-line"><span class="tc">00;00;48;11</span><span class="g">이게 진짜 된다고?</span><span class="chip">♪ 팝 기본</span></div><div class="ui-line"><span class="tc">00;00;51;06</span><span class="g">됩니다!</span><span class="chip got">♪ 띠링</span></div><div class="ui-line"><span class="tc">00;00;54;22</span><span class="g">한번 볼까요</span></div></div></div><div><h3>효과음 28개가 들어 있어요</h3><p>자막마다 어울리는 소리를 제안해요. 프리미어로 보내면 소리 트랙에 들어가 있어요.</p></div></div>
-    <div class="row2"><div class="pane"><div class="ui"><div class="ui-frame"><img class="cp-img" src="img/caption-sample.png" alt="안녕하세요 저는 띵컷이에요" width="259" height="28"></div><div class="ui-seg"><span class="on">기본</span><span>띠</span><span>글꼴 ▾</span><span>위치</span></div></div></div><div><h3>자막 모양은 보면서 골라요</h3><p>글꼴 · 크기 · 위치를 고르면 영상 위에서 바로 보여요. 내 프리미어 자막 템플릿(.mogrt)도 불러와요.</p></div></div>
+    <div class="row2"><div class="pane"><div class="ui cap-pick" role="radiogroup" aria-label="자막 모양"><img src="img/caption-basic.webp" alt="기본 모양: 흰 글자에 검은 테두리를 두른 자막 「안녕하세요 띵컷이에요」" width="900" height="450" loading="lazy"><img src="img/caption-band.webp" alt="띠 모양: 반투명한 검은 띠 위에 흰 글자를 얹은 자막 「안녕하세요 띵컷이에요」" width="900" height="450"><div><label><input type="radio" name="cp" id="cp-basic" checked><img src="img/caption-basic-s.webp" alt="" width="400" height="220" loading="lazy">기본</label><label><input type="radio" name="cp" id="cp-band"><img src="img/caption-band-s.webp" alt="" width="400" height="220" loading="lazy">띠</label></div></div></div><div><h3>자막 모양은 보면서 골라요</h3><p>글꼴 · 크기 · 위치를 고르면 영상 위에서 바로 보여요. 내 프리미어 자막 템플릿(.mogrt)도 불러와요.</p></div></div>
   </div>
 </div></section>
 
