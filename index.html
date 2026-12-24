@@ -693,7 +693,7 @@ body { background: radial-gradient(60% 420px at 0% 120px, var(--glow1), transpar
 .how li::before, .how .once, .how .box { background: var(--glass); border: 1px solid var(--edge); }
 @media (max-width: 600px) { .narrow { padding: 4px 16px; } .shot-app { padding: 5px; } }
 /* 밝은 색: 파랑·보라·민트를 옅게, 단추와 번호에만 조금 진하게 */
-:root { --glow1: #CFDCFF; --glow2: #E4D6FF; --glow3: #CDEFEA; --grad: linear-gradient(120deg, #4F6BEB, #7A5AE0); --brand: #5A63E6; --on-brand: #FFFFFF; --mark: #D9DDFF; }
+:root { --glow1: #E6ECFF; --glow2: #E9EBFF; --glow3: #EEF3FF; --grad: linear-gradient(#5266E0, #5266E0); --brand: #5266E0; --on-brand: #FFFFFF; --mark: #DCE2FB; }
 @media (max-width: 0px) { :root { --glow1: #1C2650; --glow2: #2B1F4A; --glow3: #10303A; --grad: linear-gradient(120deg, #8FA6FF, #B79BFF); --brand: #9AA8FF; --on-brand: #10111F; } }
 .btn, .top .pill, .send .from i { background: var(--grad); color: var(--on-brand); border-color: transparent; }
 .how li::before { background: var(--grad); color: var(--on-brand); border: 0; }
@@ -1050,5 +1050,17 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
 })();
 </script>
 <script data-goatcounter="https://ddingcut.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>
+@media (max-width: 600px) {
+  body header.hero h1 { font-size: 23px !important; }
+  body .head h2, body .wrap > h2 { font-size: 22px !important; }
+  body h3, body li h3, body li > div > b { font-size: 15.5px !important; }
+  body header.hero .sub, body .head .lead { font-size: 13px !important; }
+  body li p, body li li, body li li b, body li p a, body .rows p, body .wrap p, body .facts dt, body .facts dd, body details summary { font-size: 13px !important; }
+  body .phone p, body .cond, body .big span, body footer p, body footer a { font-size: 12px !important; }
+  body header.hero .meta { font-size: 11.5px !important; }
+  body .phone .btn { font-size: 15px !important; }
+}
+</style>
 </body>
 </html>
