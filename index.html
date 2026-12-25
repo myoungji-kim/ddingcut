@@ -1019,7 +1019,7 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
   s.addEventListener('scroll', function () { var at = Math.round(s.scrollLeft / s.clientWidth); d.forEach(function (b, i) { b.setAttribute('aria-current', i === at); }); });
 })();
 </script>
-<dialog id="app-pop" aria-label="띵컷 체험"><div class="bar"><b>띵컷 체험</b><span>샘플 영상으로 써 볼 수 있어요. 내 영상 가져오기 · 내보내기는 설치한 띵컷에서 돼요.</span><button type="button" data-close aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><iframe title="띵컷"></iframe></dialog>
+<dialog id="app-pop" aria-label="띵컷 체험"><div class="bar"><b>띵컷 체험</b><span>샘플 영상으로 써 볼 수 있어요. 내 영상 가져오기 · 내보내기는 설치한 띵컷에서 돼요.</span><button type="button" data-close aria-label="닫기"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div><div class="view"><iframe title="띵컷"></iframe></div></dialog>
 <style>
 .peek { display: block; width: 100%; margin: 36px 0 0; padding: 10px; cursor: pointer; border-radius: 20px; background: var(--glass); border: 1px solid var(--edge); box-shadow: var(--lift); } .peek img { display: block; width: 100%; height: auto; border-radius: 12px; }
 @media (max-width: 900px) { .peek { pointer-events: none; padding: 5px; } }
@@ -1030,16 +1030,130 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
 #app-pop .bar { display: flex; align-items: center; gap: 12px; padding: 8px 16px; } #app-pop .bar span { color: var(--fg-3); font-size: 14px; }
 #app-pop .bar button { flex: none; margin-left: auto; display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 8px; background: transparent; color: var(--fg-2); cursor: pointer; }
 #app-pop .bar button:hover { background: color-mix(in srgb, var(--fg-1) 8%, transparent); color: var(--fg-1); }
-#app-pop iframe { flex: 1; border: 0; width: 100%; }
+#app-pop .view { flex: 1; min-height: 0; position: relative; } #app-pop iframe { display: block; border: 0; width: 100%; height: 100%; }
 .big span { display: none; margin-top: 8px; color: var(--fg-3); font-size: 15px; }
 @media (max-width: 900px) { .big .btn { display: none; } .big span { display: block; } }
 </style>
 <script>
+// 띵지 로딩: 0.5초 넘게 걸릴 때만 로고의 점이 튄다. 다른 작업물에는 이 <script> 를 통째로 옮겨 쓴다.
+//   var load = dingLoad(덮을 상자(position: relative), 로고 주소);
+//   load.start({ text, retry, back })  load.done()  load.fail(글)  load.stop()
+function dingLoad(host, logo) {
+  var SHOW = 500, SLOW = 15000;
+  if (!document.getElementById('dl-css')) {
+    var css = document.createElement('style');
+    css.id = 'dl-css';
+    // 점은 SVG 밖의 요소다. 앱 스크립트가 도는 동안 화면이 멈춰도 transform 애니메이션은 계속 움직인다.
+    // 로고 파일은 그대로 두고 점 자리만 mask 로 비운다.
+    css.textContent = `
+.ding-load { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .2s; color: #17171a; word-break: keep-all; text-align: center;
+  background: radial-gradient(60% 70% at 0% 20%, #e6ecff, transparent 70%), radial-gradient(55% 70% at 100% 85%, #e9ebff, transparent 70%), #f7f7f8; }
+.ding-load.on { opacity: 1; pointer-events: auto; }
+.dl-logo { position: relative; width: min(240px, 56vw); }
+.dl-logo img { display: block; width: 100%; aspect-ratio: 2703.9 / 907.7;
+  mask-image: radial-gradient(2.7% 8.04% at 40.61% 22.5%, transparent 97%, #000), radial-gradient(2.7% 8.04% at 88.64% 23.41%, transparent 97%, #000), radial-gradient(2.7% 8.04% at 96.55% 22.07%, transparent 97%, #000); mask-composite: intersect; transition: opacity .15s; }
+.ding-load.hop img { opacity: .8; transition: none; }
+.dl-logo i { position: absolute; width: 4.956%; aspect-ratio: 1; border-radius: 50%; background: #ffb800; transform-origin: 50% 100%; }
+.dl-logo i:nth-of-type(1) { left: 38.134%; top: 15.115%; animation-delay: .1s; }
+.dl-logo i:nth-of-type(2) { left: 86.161%; top: 16.03%; animation-delay: .27s; }
+.dl-logo i:nth-of-type(3) { left: 94.068%; top: 14.686%; animation-delay: .44s; }
+.ding-load.hop i { animation-name: dl-hop; animation-duration: 1.6s; animation-iteration-count: infinite; will-change: transform; }
+@keyframes dl-hop {
+  0%, 90%, 100% { transform: none; }
+  5% { transform: translateY(15%) scale(1.25, .78); }
+  7.5% { transform: translateY(0) scale(.92, 1.1); animation-timing-function: cubic-bezier(.33, .67, .67, 1); }
+  28.5% { transform: translateY(-313%) scale(1); animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
+  49.6% { transform: translateY(0) scale(.92, 1.1); }
+  52% { transform: translateY(12%) scale(1.2, .82); }
+  54.3% { transform: translateY(0) scale(.95, 1.06); animation-timing-function: cubic-bezier(.33, .67, .67, 1); }
+  66.5% { transform: translateY(-105%) scale(1); animation-timing-function: cubic-bezier(.33, 0, .67, .33); }
+  78.7% { transform: translateY(0) scale(.96, 1.05); }
+  81% { transform: translateY(6%) scale(1.1, .9); }
+  86% { transform: translateY(0) scale(.98, 1.03); }
+}
+@media (prefers-reduced-motion: reduce) { .ding-load.hop i { animation-name: dl-soft; animation-duration: 2.4s; animation-timing-function: ease-in-out; } }
+@keyframes dl-soft { 0%, 60%, 100% { opacity: 1; } 30% { opacity: .3; } }
+.dl-say { margin: 28px 0 0; color: #62626c; font-size: 17px; line-height: 1.6; }
+.dl-act { display: flex; gap: 8px; height: 44px; margin: 16px 0 -60px; } .ding-load:not(.say) .dl-act { display: none; }
+.dl-act button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 22px; background: var(--brand, #17171a); color: #fff; font-family: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.dl-act .dl-back { background: rgba(255,255,255,.7); color: #17171a; box-shadow: inset 0 0 0 1px rgba(23,23,26,.12); }
+.dl-act button:hover { opacity: .85; } .dl-act button:focus-visible { outline: 2px solid #17171a; outline-offset: 2px; }
+@media (max-width: 600px) { .dl-say { font-size: 15px; } }`;
+    document.head.append(css);
+  }
+  var el = document.createElement('div');
+  el.className = 'ding-load';
+  el.innerHTML = '<div class="dl-logo" aria-hidden="true"><img alt=""><i></i><i></i><i></i></div><p class="dl-say" role="status"></p><div class="dl-act"><button type="button">다시 불러오기</button><button type="button" class="dl-back">돌아가기</button></div>';
+  el.querySelector('img').src = logo;
+  host.append(el);
+  var say = el.querySelector('.dl-say'), retry = el.querySelector('button'), back = el.querySelector('.dl-back');
+  var dots = [].slice.call(el.querySelectorAll('i')), timers = [], opt = {};
+  retry.onclick = function () { opt.retry(); };
+  back.onclick = function () { opt.back(); };
+
+  function clear() { timers.forEach(clearTimeout); timers = []; }
+  function later(fn, ms) { timers.push(setTimeout(fn, ms)); }
+
+  // 떠 있던 점을 지금 높이에서 떨어뜨리고, 마지막 점이 닿는 시각(ms)을 돌려준다
+  function sit() {
+    var from = dots.map(function (d) { return getComputedStyle(d).transform; });
+    el.classList.remove('hop');
+    return Math.max.apply(0, dots.map(function (d, i) {
+      var y = from[i] === 'none' ? 0 : -new DOMMatrix(from[i]).m42;
+      if (y < 1) return 0;
+      var fall = 60 + 80 * Math.min(1, y / (d.offsetHeight * 3.13)), all = fall + 150;
+      d.animate([
+        { transform: from[i], easing: 'cubic-bezier(.33, 0, .67, .33)' },
+        { transform: 'translateY(0) scale(.94, 1.08)', offset: fall / all },
+        { transform: 'translateY(12%) scale(1.2, .82)', offset: (fall + 50) / all },
+        { transform: 'none' }
+      ], all);
+      return fall + 80;
+    }));
+  }
+
+  return {
+    start: function (o) {
+      clear();
+      opt = o;
+      back.hidden = !o.back;
+      el.classList.remove('say');
+      say.textContent = '';
+      later(function () { el.classList.add('on', 'hop'); say.textContent = o.text; }, el.classList.contains('on') ? 0 : SHOW);
+      later(function () { say.textContent = '조금 오래 걸리고 있어요. 다 받으면 바로 열려요.'; el.classList.add('say'); }, SLOW);
+    },
+    done: function () {
+      clear();
+      if (!el.classList.contains('on')) return;
+      el.style.pointerEvents = 'none'; // 앉는 동안에도 아래 화면을 바로 쓸 수 있다
+      later(function () { el.classList.remove('on'); el.style.pointerEvents = ''; }, sit());
+      later(function () { el.classList.remove('say'); say.textContent = '다 불러왔어요.'; }, 600);
+    },
+    fail: function (text) {
+      clear();
+      sit();
+      say.textContent = text;
+      el.classList.add('on', 'say');
+    },
+    stop: function () { clear(); el.classList.remove('on', 'hop'); later(function () { el.classList.remove('say'); say.textContent = ''; }, 250); }
+  };
+}
+</script>
+<script>
 (function () {
   var pop = document.getElementById('app-pop'), frame = pop.querySelector('iframe');
+  var load = dingLoad(pop.querySelector('.view'), 'img/ddingji-logo.svg'), getting;
+  function openApp() {
+    load.start({ text: '띵컷을 불러오는 중이에요.', retry: openApp });
+    frame.src = 'app/cut-planner.html';
+  }
   frame.addEventListener('load', function () {
-    var doc = frame.contentDocument, input = doc.getElementById('file'), btn = doc.getElementById('loadSample');
-    if (!input || !btn) return;
+    if (!pop.open) return;
+    var doc = frame.contentDocument; // 연결이 끊기면 브라우저의 오류 화면이라 null 이다
+    if (doc && doc.URL === 'about:blank') return;
+    var input = doc && doc.getElementById('file'), btn = doc && doc.getElementById('loadSample');
+    if (!input || !btn) return load.fail('띵컷을 불러오지 못했어요.');
+    load.done();
     btn.classList.replace('btn-s', 'btn-p');
     // 앱의 [샘플]은 글만 붙인다 — 문서에서 먼저 가로채 영상째 넣는다(튜토리얼의 [샘플로 계속]도 이 단추를 누른다).
     var asked = false;
@@ -1047,21 +1161,31 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
       if (!e.target.closest('#loadSample')) return;
       e.stopPropagation();
       if (asked) return; // 두 번 누르면 같은 영상이 클립 두 개가 된다
+      getSample();
+    }, true);
+    function getSample() {
       asked = true;
+      if (getting) getting.abort();
+      var mine = getting = new AbortController();
+      load.start({
+        text: '샘플 영상을 불러오는 중이에요.', retry: getSample,
+        back: function () { mine.abort(); asked = false; load.stop(); }
+      });
       Promise.all(['media/sample.mp4', 'app/sample.json'].map(function (u) {
-        return fetch(u).then(function (r) { return r.blob(); });
+        return fetch(u, { signal: mine.signal }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); });
       })).then(function (b) {
         var w = frame.contentWindow, dt = new w.DataTransfer();
         dt.items.add(new w.File([b[0]], 'sample.mp4', { type: 'video/mp4' }));
         dt.items.add(new w.File([b[1]], 'sample.json'));
         input.files = dt.files;
         input.dispatchEvent(new w.Event('change'));
-      }).catch(function () { asked = false; });
-    }, true);
+        load.done();
+      }).catch(function () { if (!mine.signal.aborted) load.fail('샘플 영상을 불러오지 못했어요.'); });
+    }
   });
-  document.querySelectorAll('[data-pop]').forEach(function (b) { b.addEventListener('click', function () { pop.showModal(); frame.src = 'app/cut-planner.html'; }); });
+  document.querySelectorAll('[data-pop]').forEach(function (b) { b.addEventListener('click', function () { pop.showModal(); openApp(); }); });
   pop.querySelector('[data-close]').addEventListener('click', function () { pop.close(); });
-  pop.addEventListener('close', function () { frame.src = 'about:blank'; });
+  pop.addEventListener('close', function () { if (getting) getting.abort(); load.stop(); frame.src = 'about:blank'; });
 })();
 </script>
 <script data-goatcounter="https://ddingcut.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
