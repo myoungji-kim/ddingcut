@@ -741,7 +741,7 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
 @media (max-width: 860px) { .demo { grid-template-columns: minmax(0,1fr); grid-template-rows: none; } .demo::before, .demo .stage, .demo .player, .demo .lanes2, .demo-right { grid-column: 1; grid-row: auto; } .demo .stage { order: 1; } .demo .player { order: 2; } .demo .lanes2 { order: 3; grid-template-columns: 60px minmax(0,1fr); margin-bottom: 8px; } .demo-right { order: 4; } .demo::before { order: 0; } .demo .cmp-sum { grid-column: 1 / -1; } .howto { flex-direction: column; align-items: stretch; } }
 .narrow details, .narrow details *, .narrow dd, .narrow p { max-width: none; }
 @media (max-width: 860px) { .howto { flex-wrap: nowrap; max-width: none; } }
-.narrow details .shot { max-width: 520px; } .narrow details .shot img { width: 100%; height: auto; }
+.narrow details .shot { max-width: 520px; } .narrow details .shot.mac { max-width: 280px; border-radius: 27px; } .narrow details .shot img { width: 100%; height: auto; }
 </style>
 <style>
 :root { color-scheme: light; }
@@ -841,13 +841,17 @@ body { background: radial-gradient(60% 480px at 0% 360px, var(--glow1), transpar
         </div>
       </details>
       <details data-os="mac">
-        <summary>Mac에서 “열 수 없습니다”가 떠요</summary>
+        <summary>Mac에서 “열지 않음” 창이 떠요</summary>
         <div>
           <ol>
-            <li>받은 dmg를 열어 띵컷을 <b>응용 프로그램</b> 폴더로 끌어다 놓아요.</li>
-            <li>막히면 <b>[완료]</b> → <b>시스템 설정 → 개인정보 보호 및 보안</b> 맨 아래의 <b>[그래도 열기]</b>.</li>
-            <li>“손상되었기 때문에 열 수 없습니다”가 뜨면 터미널에 한 번 붙여 넣어요.
-              <pre><code>xattr -dr com.apple.quarantine /Applications/DDingCut.app</code></pre></li>
+            <li>받은 dmg를 열어 띵컷을 <b>응용 프로그램</b> 폴더로 끌어다 놓고 켜요.</li>
+            <li>“열지 않음” 창에서 <b>[완료]</b>를 눌러요. 파란 [휴지통으로 이동]을 누르면 앱이 지워져요.
+              <div class="shot mac"><img src="img/mac-open-1.webp" alt="‘DDingCut’을(를) 열지 않음 창. 아래쪽 [완료] 버튼이 노란 테두리로 표시되어 있다" width="518" height="568" loading="lazy"><i style="left:4%;top:83%;width:92%;height:13.5%"></i></div></li>
+            <li><b>시스템 설정 → 개인정보 보호 및 보안</b>에서 아래로 내려 <b>[그래도 열기]</b>를 눌러요.
+              <div class="shot"><img src="img/mac-open-2.webp" alt="개인정보 보호 및 보안의 ‘보안’ 항목. ‘DDingCut’을(를) 차단했다는 줄 오른쪽 [그래도 열기] 버튼이 노란 테두리로 표시되어 있다" width="958" height="348" loading="lazy"><i style="left:77.5%;top:47%;width:19.5%;height:18.5%"></i></div></li>
+            <li>한 번 더 물으면 <b>[그래도 열기]</b>를 눌러요. 여기서도 파란 버튼은 휴지통이에요.
+              <div class="shot mac"><img src="img/mac-open-3.webp" alt="‘DDingCut’을(를) 열겠습니까? 창. 가운데 [그래도 열기] 버튼이 노란 테두리로 표시되어 있다" width="517" height="700" loading="lazy"><i style="left:4%;top:76.5%;width:92%;height:11%"></i></div></li>
+            <li>지문을 대거나 Mac 암호를 넣으면 켜져요. 다음부터는 바로 켜져요.</li>
           </ol>
         </div>
       </details>
