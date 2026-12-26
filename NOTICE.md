@@ -26,7 +26,7 @@
 | 구성 요소 | 쓰는 곳 | 라이선스 |
 | --- | --- | --- |
 | [Electron](https://www.electronjs.org/) · Chromium | 프로그램 창 | MIT · BSD 등 (설치 폴더의 `LICENSE.electron.txt` · `LICENSES.chromium.html`) |
-| [FFmpeg](https://ffmpeg.org/) | [영상으로 저장] | **GNU GPL v3**(x264 포함). 아래 *FFmpeg 소스 안내* |
+| [FFmpeg](https://ffmpeg.org/) | [영상으로 내보내기] | **GNU GPL v3**(x264 포함). 아래 *FFmpeg 소스 안내* |
 | [uv](https://github.com/astral-sh/uv) | 자막 도구 설치 | MIT 또는 Apache-2.0 |
 | [faster-whisper](https://github.com/SYSTRAN/faster-whisper) · [CTranslate2](https://github.com/OpenNMT/CTranslate2) | 자막 만들기 | MIT |
 | [PyAV](https://github.com/PyAV-Org/PyAV) | 소리 읽기 | BSD 3-Clause (LGPL의 FFmpeg 라이브러리 포함) |
